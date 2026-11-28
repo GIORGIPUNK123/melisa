@@ -195,6 +195,9 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+button {
+  cursor: pointer;
+}
 @keyframes reaction-picker-in-left {
   from {
     opacity: 0;
