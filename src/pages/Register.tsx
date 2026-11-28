@@ -63,7 +63,7 @@ const EmailVerificationModal = (props: {
                 props.setIsOpen(false);
                 props.navigate('/login');
               }}
-              className={`mt-2 ${authPrimaryButton}`}
+              className={`mt-2 ${authPrimaryButton} cursor-pointer`}
             >
               Go to Login
             </button>
@@ -84,6 +84,7 @@ export const Register = () => {
   const usernameInput = useFormInput('');
 
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     if (user) {
       navigate('/');
@@ -136,6 +137,7 @@ export const Register = () => {
     if (!(await validateFields())) {
       return;
     }
+    setIsLoading(true);
     const response = await authRegister(
       emailInput.value,
       passwordInput.value,
@@ -145,6 +147,7 @@ export const Register = () => {
     if (response) {
       setIsOpen(true);
     }
+    setIsLoading(false);
   };
   if (!user) {
     return (
@@ -207,7 +210,9 @@ export const Register = () => {
             <button
               onClick={handleSubmit}
               className={`mt-5 cursor-pointer ${authPrimaryButton}`}
-              disabled={passwordInput.value !== repeatPasswordInput.value}
+              disabled={
+                passwordInput.value !== repeatPasswordInput.value || isLoading
+              }
             >
               Create account
             </button>

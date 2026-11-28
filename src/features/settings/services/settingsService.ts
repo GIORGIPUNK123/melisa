@@ -9,7 +9,6 @@ export type SettingsUser = Pick<
   | 'nickname'
   | 'email'
   | 'avatar_url'
-  | 'status'
   | 'appear_offline'
   | 'created_at'
 >;
@@ -31,10 +30,7 @@ export type ApiErrorData = {
 export const updateSettings = async (
   payload: UpdateSettingsPayload,
 ): Promise<SettingsUser | null> => {
-  const response = await api.put<{ user?: SettingsUser }>(
-    '/settings',
-    payload,
-  );
+  const response = await api.put<{ user?: SettingsUser }>('/settings', payload);
 
   return response.data.user ?? null;
 };

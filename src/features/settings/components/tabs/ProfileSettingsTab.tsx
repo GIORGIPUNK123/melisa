@@ -41,7 +41,8 @@ export const ProfileSettingsTab = ({
     .trim()
     .charAt(0)
     .toUpperCase();
-  const showAvatar = Boolean(avatarSrc) && !form.removeRequested && !avatarBroken;
+  const showAvatar =
+    Boolean(avatarSrc) && !form.removeRequested && !avatarBroken;
 
   useEffect(() => {
     setAvatarBroken(false);
@@ -103,7 +104,7 @@ export const ProfileSettingsTab = ({
               type='button'
               onClick={() => fileInputRef.current?.click()}
               disabled={busy}
-              className='focus-ring rounded-lg border border-solid border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-60'
+              className='cursor-pointer focus-ring rounded-lg border border-solid border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-60'
             >
               {form.hasAvatarChange || form.values.avatarPath
                 ? 'Change photo'
@@ -176,7 +177,9 @@ export const ProfileSettingsTab = ({
             required
             error={form.errors.email}
             disabled={!EMAIL_CHANGES_ENABLED || busy}
-            hint={EMAIL_CHANGES_ENABLED ? undefined : 'Temporarily unavailable.'}
+            hint={
+              EMAIL_CHANGES_ENABLED ? undefined : 'Temporarily unavailable.'
+            }
             focusTone='teal'
           />
         </div>

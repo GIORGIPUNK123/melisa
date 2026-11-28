@@ -13,6 +13,7 @@ export const usernameField = (currentUsername?: string) =>
     .required('Username is required')
     .min(3, 'Username must be at least 3 characters')
     .max(50, 'Username must be at most 50 characters')
+    .matches(/^\S*$/, 'Spaces are not allowed')
     .test(
       'username-available',
       'Username already taken',

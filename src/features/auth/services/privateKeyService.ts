@@ -54,7 +54,6 @@ const getUserData = async (userId: string): Promise<UserData> => {
   );
   const userData =
     'result' in responseData ? responseData.result : responseData;
-
   if (!userData) throw new Error('Failed to fetch user data');
   if (!userData.salt || !userData.iv || !userData.encrypted_private_key) {
     throw new Error(
@@ -73,7 +72,6 @@ export const fetchPrivateKey = async (
   const salt = base64ToUint8Array(userData.salt, 'salt');
   const iv = base64ToUint8Array(userData.iv, 'iv');
   const passwordKey = await derivePasswordKey(password, salt);
-
   try {
     return await AESGCMDecrypt(userData.encrypted_private_key, passwordKey, iv);
   } catch (error: any) {

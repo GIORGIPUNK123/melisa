@@ -12,7 +12,7 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
       const { data, error } = await supabase
         .from('users')
         .select(
-          'id,email,username,nickname,avatar_url,status,appear_offline,created_at, iv, salt, encrypted_private_key, public_key',
+          'id,email,username,nickname,avatar_url,appear_offline,created_at, iv, salt, encrypted_private_key, public_key',
         )
         .eq('id', userId)
         .single();
@@ -23,7 +23,7 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
           const { data: fallbackData, error: fallbackError } = await supabase
             .from('users')
             .select(
-              'id,email,username,nickname,avatar_url,status,created_at, iv, salt, encrypted_private_key, public_key',
+              'id,email,username,nickname,avatar_url,created_at, iv, salt, encrypted_private_key, public_key',
             )
             .eq('id', userId)
             .single();
