@@ -13,6 +13,7 @@ import {
   fetchPrivateKey as fetchPrivateKeyService,
 } from '../features/auth/services/privateKeyService';
 import { supabase } from '../db/supabase';
+import { avatarPathForUser } from '../shared/utils/avatars';
 import { PublicProfileT } from '../types';
 
 interface AuthState {
@@ -68,8 +69,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         .single();
 
       if (error) throw error;
-      set({ profile: data });
-      return data;
+      const profile = { ...data, avatarUrl: avatarPathForUser(data?.id) };
+      set({ profile });
+      return profile;
     } catch (err) {
       console.error('Failed to fetch user profile:', err);
       set({ profile: null });

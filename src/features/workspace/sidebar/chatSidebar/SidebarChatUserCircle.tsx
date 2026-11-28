@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useAvatarUrl } from '../../../../shared/hooks/useAvatarUrl';
 
 export const SidebarChatUserCircle = (props: {
@@ -6,14 +7,19 @@ export const SidebarChatUserCircle = (props: {
   online?: boolean;
 }) => {
   const avatarUrl = useAvatarUrl(props.avatarUrl);
+  const [broken, setBroken] = useState(false);
   const { firstLetter, online } = props;
+
+  useEffect(() => setBroken(false), [avatarUrl]);
+
   return (
     <div className='relative w-10 h-10 shrink-0'>
-      {avatarUrl ? (
+      {avatarUrl && !broken ? (
         <div className='w-full h-full rounded-card flex items-center justify-center text-sidebar font-bold text-lg'>
           <img
             src={avatarUrl}
             alt='User Profile'
+            onError={() => setBroken(true)}
             className='object-cover w-full h-full rounded-card'
           />
         </div>

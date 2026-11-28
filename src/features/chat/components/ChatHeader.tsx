@@ -1,5 +1,31 @@
+import { useEffect, useState } from 'react';
 import { ArrowLeft, Ellipsis } from 'lucide-react';
+import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
 import { ConversationMemberT, ConversationT } from '../../../types';
+
+const HeaderAvatar = (props: { src?: string | null; name: string }) => {
+  const src = useAvatarUrl(props.src);
+  const [broken, setBroken] = useState(false);
+
+  useEffect(() => setBroken(false), [src]);
+
+  if (src && !broken) {
+    return (
+      <img
+        src={src}
+        alt={props.name}
+        onError={() => setBroken(true)}
+        className='w-8 h-8 rounded-full object-cover mr-2 shrink-0'
+      />
+    );
+  }
+
+  return (
+    <div className='w-8 h-8 rounded-full bg-primary/25 mr-2 flex items-center justify-center text-foreground shrink-0'>
+      {props.name.charAt(0).toLocaleUpperCase()}
+    </div>
+  );
+};
 
 export const ChatHeader = (props: {
   onlineUserIds: Set<string>;
@@ -26,9 +52,7 @@ export const ChatHeader = (props: {
             <ArrowLeft className='w-5 h-5' />
           </button>
         )}
-        <div className='w-8 h-8 rounded-full bg-primary/25 mr-2 flex items-center justify-center text-foreground'>
-          {conversation.name.charAt(0).toLocaleUpperCase()}
-        </div>
+        <HeaderAvatar src={conversation.avatarUrl} name={conversation.name} />
         <div className='flex flex-col justify-between ml-1'>
           <span className='max-w-[45vw] truncate font-semibold text-foreground sm:max-w-none'>
             {conversation.name}

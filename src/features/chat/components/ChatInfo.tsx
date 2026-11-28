@@ -1,15 +1,36 @@
+import { useEffect, useState } from 'react';
 import { Bell, BellOff, X } from 'lucide-react';
 import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
 import { ConversationT } from '../../../types';
 
-const MemberAvatar = (props: { src?: string | null; name: string }) => {
+const Avatar = (props: {
+  src?: string | null;
+  name: string;
+  className: string;
+}) => {
   const src = useAvatarUrl(props.src);
+  const [broken, setBroken] = useState(false);
+  const initial = props.name.charAt(0).toLocaleUpperCase();
+
+  useEffect(() => setBroken(false), [src]);
+
+  if (src && !broken) {
+    return (
+      <img
+        src={src}
+        alt={initial}
+        onError={() => setBroken(true)}
+        className={`${props.className} object-cover`}
+      />
+    );
+  }
+
   return (
-    <img
-      src={src ?? undefined}
-      alt={props.name.charAt(0).toLocaleUpperCase()}
-      className='flex justify-center items-center w-8 h-8 rounded-full bg-primary/25'
-    />
+    <div
+      className={`${props.className} flex items-center justify-center bg-primary/25 font-semibold`}
+    >
+      {initial}
+    </div>
   );
 };
 
@@ -25,7 +46,11 @@ const Users = (props: {
           key={member.id}
           className='flex gap-2 justify-between items-center px-2 py-2 w-full rounded-md cursor-pointer hover:bg-surface-hover'
         >
-          <MemberAvatar src={member.avatarUrl} name={member.nickname} />
+          <Avatar
+            src={member.avatarUrl}
+            name={member.nickname}
+            className='w-8 h-8 rounded-full'
+          />
           <span className='text-foreground'>{member.nickname}</span>
 
           <div className='flex justify-center items-center w-8 h-8'>
@@ -89,8 +114,12 @@ export const ChatInfo = (props: {
               <X color='' />
             </div>
           </div>
-          <div className='flex relative justify-center items-center mt-4 w-20 h-20 text-xl font-semibold rounded-full bg-primary/25 shrink-0'>
-            {conversation.name.charAt(0).toLocaleUpperCase()}
+          <div className='relative mt-4 shrink-0'>
+            <Avatar
+              src={conversation.avatarUrl}
+              name={conversation.name}
+              className='w-20 h-20 text-xl rounded-full'
+            />
             <div
               className={`absolute right-0 bottom-0 w-2.5 h-2.5 ${
                 onlineUserIds.has(otherConversationMembers[0]?.id)

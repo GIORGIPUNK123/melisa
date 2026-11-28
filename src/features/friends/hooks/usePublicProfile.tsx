@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { api } from '../../../api/instance';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 
 export interface UserProfile {
   id: string;
@@ -34,7 +35,7 @@ export const usePublicProfile = (username: string | null) => {
           id: user.id,
           username: user.username,
           nickname: user.nickname,
-          avatarUrl: user.avatar_url,
+          avatarUrl: avatarPathForUser(user.id),
           status: user.status,
           createdAt: user.created_at,
           lastSeenAt: user.last_seen_at,

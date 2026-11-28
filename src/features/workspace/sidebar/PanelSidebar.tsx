@@ -7,10 +7,7 @@ import { SidebarFriendBox } from './chatSidebar/SidebarFriendBox';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { isConversationUnread } from '../../../shared/utils/unread';
-import {
-  PullToRefresh,
-  type PullToRefreshHandle,
-} from './PullToRefresh';
+import { PullToRefresh, type PullToRefreshHandle } from './PullToRefresh';
 import { useRefreshConversations } from '../../chat/hooks/useRefreshConversations';
 
 const SidebarTab = (props: {
@@ -220,53 +217,55 @@ export const PanelSidebar = ({
             </div>
           </div>
 
-        {showTabs && (
-          <Tabs
-            activeConversationType={activeConversationType}
-            setActiveConversationType={setActiveConversationType}
-          />
-        )}
+          {showTabs && (
+            <Tabs
+              activeConversationType={activeConversationType}
+              setActiveConversationType={setActiveConversationType}
+            />
+          )}
 
-        {isLoading ? (
-          <ListSkeleton rows={Math.max(conversations.length, 5)} />
-        ) : children ? (
-          <div className='mt-2'>{children}</div>
-        ) : (
-          <div className='mt-2'>
-            {activeTab === 'friends' && onAddFriendClick && (
-              <button
-                type='button'
-                onClick={onAddFriendClick}
-                className='focus-ring mb-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-primary/20 bg-primary-soft px-3 py-2 text-[13px] font-semibold text-primary transition hover:bg-primary-soft'
-              >
-                <UserPlus size={16} />
-                Add friend
-              </button>
-            )}
-            <span className='ml-3 text-xs font-bold text-subtle'>
-              {activeTab === 'friends' ? 'ALL FRIENDS' : 'RECENT CONVERSATIONS'}
-            </span>
-            {activeTab === 'friends' ? (
-              <ListFriends
-                friends={friends!}
-                onClick={(friend) =>
-                  handleFriendClick?.(friend.conversationId!)
-                }
-                activeConversationId={activeConversationId!}
-                setActiveConversationId={setActiveConversationId}
-                onlineUserIds={onlineUserIds}
-              />
-            ) : (
-              <ListConversations
-                onlineUserIds={onlineUserIds}
-                convos={filteredConversations}
-                currentUserId={currentUserId!}
-                activeConversationId={activeConversationId!}
-                setActiveConversationId={setActiveConversationId}
-              />
-            )}
-          </div>
-        )}
+          {isLoading ? (
+            <ListSkeleton rows={Math.max(conversations.length, 5)} />
+          ) : children ? (
+            <div className='mt-2'>{children}</div>
+          ) : (
+            <div className='mt-2'>
+              {activeTab === 'friends' && onAddFriendClick && (
+                <button
+                  type='button'
+                  onClick={onAddFriendClick}
+                  className='focus-ring mb-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-primary/20 bg-primary-soft  px-3 py-2 text-[13px] font-semibold text-primary transition hover:bg-primary-soft'
+                >
+                  <UserPlus size={16} />
+                  Add friend
+                </button>
+              )}
+              <span className='ml-3 text-xs font-bold text-subtle'>
+                {activeTab === 'friends'
+                  ? 'ALL FRIENDS'
+                  : 'RECENT CONVERSATIONS'}
+              </span>
+              {activeTab === 'friends' ? (
+                <ListFriends
+                  friends={friends!}
+                  onClick={(friend) =>
+                    handleFriendClick?.(friend.conversationId!)
+                  }
+                  activeConversationId={activeConversationId!}
+                  setActiveConversationId={setActiveConversationId}
+                  onlineUserIds={onlineUserIds}
+                />
+              ) : (
+                <ListConversations
+                  onlineUserIds={onlineUserIds}
+                  convos={filteredConversations}
+                  currentUserId={currentUserId!}
+                  activeConversationId={activeConversationId!}
+                  setActiveConversationId={setActiveConversationId}
+                />
+              )}
+            </div>
+          )}
         </div>
       </PullToRefresh>
     </div>

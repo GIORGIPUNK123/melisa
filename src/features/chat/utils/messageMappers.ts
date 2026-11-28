@@ -2,6 +2,7 @@ import type { ConversationMemberT, MessageT } from '../../../types';
 import type { ConversationMemberRow, MessageRow } from './messageFunctions';
 import { decryptChatMessageContent } from './chatCrypto';
 import { sameId } from '../../../shared/utils/ids';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 
 export const mapMembers = (membersData: ConversationMemberRow[]) => {
   return membersData.map(
@@ -15,7 +16,7 @@ export const mapMembers = (membersData: ConversationMemberRow[]) => {
       id: profile?.id,
       nickname: profile?.nickname,
       username: profile?.username,
-      avatarUrl: profile?.avatar_url,
+      avatarUrl: avatarPathForUser(profile?.id),
       publicKey: profile?.public_key,
       lastReadAt: last_read_at,
       lastReadMessageId: last_read_message_id ?? 0,

@@ -8,15 +8,13 @@ export type SettingsUser = Pick<
   | 'username'
   | 'nickname'
   | 'email'
-  | 'avatar_url'
   | 'appear_offline'
   | 'created_at'
->;
+> & { avatarUrl?: string };
 
 export type UpdateSettingsPayload = {
   username?: string;
   nickname?: string;
-  avatarUrl?: string | null;
   email?: string;
   appearOffline?: boolean;
 };

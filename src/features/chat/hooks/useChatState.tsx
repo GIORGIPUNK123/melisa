@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../../db/supabase';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 import { PublicProfileT } from '../../../types';
 
 export type GroupRole = 'admin' | 'moderator' | 'member';
@@ -158,7 +159,7 @@ export const useChatState = () => {
       const { data: profiles, error: profilesError } = await supabase
         .from('public_profiles')
         .select(
-          'id, username, nickname, avatar_url, status, created_at, updated_at, last_seen_at, appear_offline, public_key',
+          'id, username, nickname, status, created_at, updated_at, last_seen_at, appear_offline, public_key',
         )
         .in('id', userIds);
 
@@ -189,7 +190,12 @@ export const useChatState = () => {
       }
 
       if (!cancelled && profiles) {
-        setConversationMembers(profiles);
+        setConversationMembers(
+          profiles.map((profile) => ({
+            ...profile,
+            avatarUrl: avatarPathForUser(profile.id),
+          })),
+        );
         const isGroup = conversation?.type === 'group';
         setMemberRoles(isGroup ? roles : {});
         setMemberAccess(isGroup ? access : {});

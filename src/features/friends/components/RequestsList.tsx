@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import {
   useRequestStore,
@@ -10,14 +10,18 @@ import { fetchFriendsList } from '../utils/friendsFunctions';
 
 const Avatar = ({ request }: { request: PendingRequest }) => {
   const avatarUrl = useAvatarUrl(request.avatarUrl);
+  const [broken, setBroken] = useState(false);
   const initial = (request.nickname || request.username || '?')
     .charAt(0)
     .toUpperCase();
 
-  return avatarUrl ? (
+  useEffect(() => setBroken(false), [avatarUrl]);
+
+  return avatarUrl && !broken ? (
     <img
       src={avatarUrl}
       alt=''
+      onError={() => setBroken(true)}
       className='object-cover w-10 h-10 shrink-0 rounded-card'
     />
   ) : (

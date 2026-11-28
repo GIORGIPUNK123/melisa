@@ -23,11 +23,22 @@ type CachedAvatarUrl = {
 };
 
 const signedUrlCache = new Map<string, CachedAvatarUrl>();
+const missingAvatarCache = new Map<string, number>();
+const MISSING_AVATAR_TTL = 10_000;
 
 export const isAvatarStoragePath = (value?: string | null): boolean =>
   typeof value === 'string' &&
   value.trim().startsWith(AVATAR_PATH_PREFIX) &&
   value.trim().slice(AVATAR_PATH_PREFIX.length).includes('/');
+
+// Avatars are always stored at avatars/<userId>/avatar, so we can derive the
+// path from the user id instead of reading an avatar_url column.
+export const avatarPathForUser = (
+  userId?: string | null,
+): string | undefined => {
+  const id = userId?.trim();
+  return id ? `${AVATAR_PATH_PREFIX}${id}/${AVATAR_FILE_NAME}` : undefined;
+};
 
 const toObjectPath = (storagePath: string): string =>
   storagePath.startsWith(AVATAR_PATH_PREFIX)
@@ -106,11 +117,22 @@ export const getCachedAvatarUrl = (
   return cached.url;
 };
 
+const wasMissingRecently = (source: string): boolean => {
+  const expiresAt = missingAvatarCache.get(source);
+  if (!expiresAt) return false;
+  if (expiresAt <= Date.now()) {
+    missingAvatarCache.delete(source);
+    return false;
+  }
+  return true;
+};
+
 export const clearAvatarUrlCache = (value?: string | null): void => {
   const source = value?.trim();
   if (!source) return;
 
   signedUrlCache.delete(source);
+  missingAvatarCache.delete(source);
 
   if (typeof window !== 'undefined') {
     window.dispatchEvent(
@@ -141,6 +163,8 @@ export const resolveAvatarUrl = async (
   // Existing HTTP avatar URLs stay supported for backwards compatibility.
   if (!isAvatarStoragePath(source)) return source;
 
+  if (wasMissingRecently(source)) return null;
+
   const cached = getCachedAvatarUrl(source);
   if (cached) return cached;
 
@@ -149,6 +173,9 @@ export const resolveAvatarUrl = async (
     .createSignedUrl(toObjectPath(source), AVATAR_SIGNED_URL_TTL);
 
   if (error || !data?.signedUrl) {
+    // The object may not exist yet (user has no photo). Suppress immediate
+    // retries briefly, but allow a later retry so newly uploaded photos show.
+    missingAvatarCache.set(source, Date.now() + MISSING_AVATAR_TTL);
     throw new Error(error?.message || 'Could not load profile photo');
   }
 

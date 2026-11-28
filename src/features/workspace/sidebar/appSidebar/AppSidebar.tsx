@@ -9,7 +9,7 @@ import { useRequestStore } from '../../../../store/useRequestStore';
 import { useNotificationStore } from '../../../../store/useNotificationStore';
 
 export const AppSidebar = () => {
-  const avatarUrl = useAuthStore((state) => state.profile?.avatar_url);
+  const avatarUrl = useAuthStore((state) => state.profile?.avatarUrl);
   const receivedRequestCount = useRequestStore(
     (state) => state.receivedRequests.length,
   );

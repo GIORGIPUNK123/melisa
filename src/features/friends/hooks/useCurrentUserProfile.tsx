@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../../db/supabase';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 import { UserT } from '../../../types';
+
+const withAvatarPath = (data: any): UserT => ({
+  ...data,
+  avatarUrl: avatarPathForUser(data?.id),
+});
 
 export const useCurrentUserProfile = (userId: string | undefined) => {
   const [profile, setProfile] = useState<UserT | null>(null);
@@ -12,7 +18,7 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
       const { data, error } = await supabase
         .from('users')
         .select(
-          'id,email,username,nickname,avatar_url,appear_offline,created_at, iv, salt, encrypted_private_key, public_key',
+          'id,email,username,nickname,appear_offline,created_at, iv, salt, encrypted_private_key, public_key',
         )
         .eq('id', userId)
         .single();
@@ -23,7 +29,7 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
           const { data: fallbackData, error: fallbackError } = await supabase
             .from('users')
             .select(
-              'id,email,username,nickname,avatar_url,created_at, iv, salt, encrypted_private_key, public_key',
+              'id,email,username,nickname,created_at, iv, salt, encrypted_private_key, public_key',
             )
             .eq('id', userId)
             .single();
@@ -36,14 +42,14 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
             return;
           }
 
-          if (fallbackData) setProfile(fallbackData as UserT);
+          if (fallbackData) setProfile(withAvatarPath(fallbackData));
           return;
         }
 
         console.error('Failed to fetch current user profile:', error);
         return;
       }
-      if (data) setProfile(data as UserT);
+      if (data) setProfile(withAvatarPath(data));
     };
 
     fetchUserProfile();

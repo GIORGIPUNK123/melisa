@@ -13,7 +13,7 @@ export interface PublicProfileT {
   id: string;
   username: string;
   nickname: string;
-  avatar_url?: string;
+  avatarUrl?: string;
   status: 'online' | 'offline' | 'away';
   created_at: string;
   updated_at: string;

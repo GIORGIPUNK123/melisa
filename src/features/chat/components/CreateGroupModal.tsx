@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FriendT } from '../../../types';
 import { handleBackdropClick } from '../../../shared/utils/modal';
 import { ui } from '../../../shared/ui';
@@ -8,7 +8,26 @@ import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
 
 const FriendAvatar = (props: { src?: string | null; name: string }) => {
   const src = useAvatarUrl(props.src);
-  return <img src={src ?? undefined} alt={props.name} className={ui.avatar} />;
+  const [broken, setBroken] = useState(false);
+
+  useEffect(() => setBroken(false), [src]);
+
+  if (src && !broken) {
+    return (
+      <img
+        src={src}
+        alt={props.name}
+        onError={() => setBroken(true)}
+        className={ui.avatar}
+      />
+    );
+  }
+
+  return (
+    <div className={ui.avatarFallback}>
+      {props.name.charAt(0).toUpperCase()}
+    </div>
+  );
 };
 
 export const CreateGroupModal = (props: {
@@ -157,13 +176,10 @@ export const CreateGroupModal = (props: {
                     selected ? 'bg-primary-soft' : 'hover:bg-surface-hover/80'
                   }`}
                 >
-                  {friend.avatarUrl ? (
-                    <FriendAvatar src={friend.avatarUrl} name={friend.nickname} />
-                  ) : (
-                    <div className={ui.avatarFallback}>
-                      {friend.nickname.charAt(0).toUpperCase()}
-                    </div>
-                  )}
+                  <FriendAvatar
+                    src={friend.avatarUrl}
+                    name={friend.nickname}
+                  />
                   <div className='min-w-0 flex-1'>
                     <div className={ui.name}>{friend.nickname}</div>
                     <div className={ui.meta}>@{friend.username}</div>

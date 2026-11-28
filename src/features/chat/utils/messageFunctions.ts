@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const MEMBER_COLUMNS =
-  'last_read_at, last_read_message_id, unread_count, joined_at, public_profiles(id, nickname, username, avatar_url, public_key)';
+  'last_read_at, last_read_message_id, unread_count, joined_at, public_profiles(id, nickname, username, public_key)';
 
 export type ConversationMemberRow = {
   last_read_at: string;
@@ -12,7 +12,6 @@ export type ConversationMemberRow = {
     id: string;
     nickname: string;
     username: string;
-    avatar_url: string | null;
     public_key: string;
   };
 };

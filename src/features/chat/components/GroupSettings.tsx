@@ -61,13 +61,22 @@ function GroupMark(props: { name: string; src?: string; onError?: () => void }) 
 function PersonMark(props: { name: string; src?: string | null; size?: number }) {
   const size = props.size ?? 40;
   const src = useAvatarUrl(props.src);
+  const [broken, setBroken] = useState(false);
+
+  useEffect(() => setBroken(false), [src]);
+
   return (
     <div
       className='flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface font-medium leading-none text-foreground'
       style={{ ...markBox(size), fontSize: size < 32 ? 11 : 14 }}
     >
-      {src ? (
-        <img src={src} alt='' className='h-full w-full object-cover' />
+      {src && !broken ? (
+        <img
+          src={src}
+          alt=''
+          onError={() => setBroken(true)}
+          className='h-full w-full object-cover'
+        />
       ) : (
         props.name.charAt(0).toUpperCase()
       )}
@@ -187,7 +196,7 @@ function PersonRow(props: {
 }) {
   const body = (
     <>
-      <PersonMark name={props.member.nickname} src={props.member.avatar_url} />
+      <PersonMark name={props.member.nickname} src={props.member.avatarUrl} />
       <span className='min-w-0 flex-1'>
         <span className='flex items-center gap-2'>
           <span className='truncate text-[15px] font-medium leading-5 text-foreground'>
@@ -588,7 +597,7 @@ export const GroupSettings = (props: {
                           >
                             <PersonMark
                               name={member.nickname}
-                              src={member.avatar_url}
+                              src={member.avatarUrl}
                               size={22}
                             />
                           </span>
@@ -763,7 +772,7 @@ export const GroupSettings = (props: {
                   >
                     <PersonMark
                       name={member.nickname}
-                      src={member.avatar_url}
+                      src={member.avatarUrl}
                       size={36}
                     />
                     <div className='min-w-0 flex-1'>
@@ -872,7 +881,7 @@ const MemberOptions = (props: {
     <div className='fixed inset-0 z-50 flex items-end justify-center bg-background/60 p-4 sm:items-center'>
       <div className='flex max-h-[min(36rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-card border border-border bg-panel shadow-panel'>
         <div className='flex items-center gap-3 border-b border-border px-4 py-4'>
-          <PersonMark name={props.member.nickname} src={props.member.avatar_url} />
+          <PersonMark name={props.member.nickname} src={props.member.avatarUrl} />
           <div className='min-w-0 flex-1'>
             <h3 className='truncate text-[16px] font-semibold text-foreground'>
               {props.member.nickname}

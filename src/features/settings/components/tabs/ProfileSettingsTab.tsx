@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TextInput } from '../../../../atoms/TextInput';
 import { IconUser } from '../../../../atoms/Icon';
 import { useAvatarUrl } from '../../../../shared/hooks/useAvatarUrl';
+import { avatarPathForUser } from '../../../../shared/utils/avatars';
 import type { UserT } from '../../../../types';
 import { SettingsActions } from '../SettingsActions';
 import { SettingsMessage } from '../SettingsMessage';
@@ -26,7 +27,9 @@ export const ProfileSettingsTab = ({
 }: Props) => {
   const form = useProfileSettingsForm({ profile, fallbackEmail, onSaved });
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const savedAvatarSrc = useAvatarUrl(form.values.avatarPath);
+  const avatarPath =
+    form.values.avatarPath.trim() || avatarPathForUser(profile.id) || '';
+  const savedAvatarSrc = useAvatarUrl(avatarPath);
   const avatarSrc = form.avatarPreviewUrl ?? savedAvatarSrc;
   const [avatarBroken, setAvatarBroken] = useState(false);
   const busy = form.isBusy;
@@ -46,7 +49,7 @@ export const ProfileSettingsTab = ({
 
   useEffect(() => {
     setAvatarBroken(false);
-  }, [avatarSrc, form.removeRequested, form.values.avatarPath]);
+  }, [avatarSrc, form.removeRequested, avatarPath, savedAvatarSrc]);
 
   return (
     <form noValidate onSubmit={form.handleSubmit}>
@@ -106,11 +109,11 @@ export const ProfileSettingsTab = ({
               disabled={busy}
               className='cursor-pointer focus-ring rounded-lg border border-solid border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-60'
             >
-              {form.hasAvatarChange || form.values.avatarPath
+              {form.hasAvatarChange || savedAvatarSrc
                 ? 'Change photo'
                 : 'Upload photo'}
             </button>
-            {form.values.avatarPath && !form.removeRequested && (
+            {savedAvatarSrc && !form.removeRequested && (
               <button
                 type='button'
                 onClick={form.requestAvatarRemoval}

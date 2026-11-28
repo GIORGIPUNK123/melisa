@@ -1,4 +1,5 @@
 import { SupabaseClient } from '@supabase/supabase-js';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 import { ConversationT } from '../../../types';
 
 export const fetchConversations = async (
@@ -28,7 +29,6 @@ export const fetchConversations = async (
               id,
               nickname,
               username,
-              avatar_url,
               public_key
             )
           )
@@ -55,7 +55,7 @@ export const fetchConversations = async (
         avatarUrl:
           m.conversations.type === 'group'
             ? m.conversations.avatar_url || undefined
-            : otherUser?.public_profiles?.avatar_url || undefined,
+            : avatarPathForUser(otherUser?.public_profiles?.id) || undefined,
         conversationMembers: m.conversations.conversation_members.map(
           (m2: any) => {
             const profile = m2.public_profiles;
@@ -63,7 +63,7 @@ export const fetchConversations = async (
               id: profile.id,
               nickname: profile.nickname,
               username: profile.username,
-              avatarUrl: profile.avatar_url,
+              avatarUrl: avatarPathForUser(profile.id),
               publicKey: profile.public_key,
               lastReadAt: m2.last_read_at ?? '',
               joinedAt: m2.joined_at ?? '',

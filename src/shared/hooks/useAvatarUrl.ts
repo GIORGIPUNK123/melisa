@@ -22,6 +22,7 @@ export const useAvatarUrl = (source?: string | null): string | null => {
   useEffect(() => {
     let active = true;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
     const load = async () => {
       try {
@@ -35,7 +36,11 @@ export const useAvatarUrl = (source?: string | null): string | null => {
     void load();
 
     const unsubscribe = subscribeToAvatarUpdates((updatedPath) => {
-      if (updatedPath === source?.trim()) void load();
+      if (updatedPath !== source?.trim()) return;
+      void load();
+      // Storage can be briefly inconsistent right after an upload; retry once.
+      if (retryTimer) clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => void load(), 800);
     });
 
     if (isAvatarStoragePath(source)) {
@@ -49,6 +54,7 @@ export const useAvatarUrl = (source?: string | null): string | null => {
       active = false;
       unsubscribe();
       if (refreshTimer) clearTimeout(refreshTimer);
+      if (retryTimer) clearTimeout(retryTimer);
     };
   }, [source]);
 

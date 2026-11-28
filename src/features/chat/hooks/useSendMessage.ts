@@ -6,6 +6,7 @@ import type {
   MessageT,
   PublicProfileT,
 } from '../../../types';
+import { avatarPathForUser } from '../../../shared/utils/avatars';
 import { buildEncryptedChatMessageContent } from '../utils/chatCrypto';
 
 export const useSendMessage = (params: {
@@ -63,7 +64,7 @@ export const useSendMessage = (params: {
           id: user.id,
           nickname: profile.nickname,
           username: profile.username,
-          avatarUrl: profile.avatar_url || undefined,
+          avatarUrl: avatarPathForUser(user.id) || undefined,
           publicKey: profile.public_key,
         },
       },

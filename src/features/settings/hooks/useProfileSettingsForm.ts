@@ -27,7 +27,7 @@ const toFormValues = (
   username: profile.username ?? '',
   nickname: profile.nickname ?? '',
   email: profile.email || fallbackEmail || '',
-  avatarPath: profile.avatar_url || '',
+  avatarPath: profile.avatarUrl || '',
 });
 
 const buildPayload = (
@@ -121,13 +121,7 @@ export const useProfileSettingsForm = ({
           uploadedPath = await uploadAvatar(profile.id, selectedFile);
         }
 
-        const avatarUpdate = shouldUpload
-          ? { avatarUrl: uploadedPath }
-          : shouldRemove
-            ? { avatarUrl: null }
-            : {};
-
-        const updated = await updateSettings({ ...payload, ...avatarUpdate });
+        const updated = await updateSettings(payload);
 
         if (shouldUpload && uploadedPath) {
           clearAvatarUrlCache(uploadedPath);
@@ -138,17 +132,19 @@ export const useProfileSettingsForm = ({
 
         const nextAvatarPath = shouldRemove
           ? ''
-          : (updated?.avatar_url ?? uploadedPath ?? currentAvatarPath);
+          : (uploadedPath ?? currentAvatarPath);
         const nextProfile: UserT = {
           ...profile,
           ...(updated ?? {}),
-          avatar_url: nextAvatarPath,
+          avatarUrl: nextAvatarPath || undefined,
         };
 
         reset(toFormValues(nextProfile, fallbackEmail));
         clearStagedAvatar();
 
-        if (updated) onSaved?.(updated);
+        if (updated) {
+          onSaved?.({ ...updated, avatarUrl: nextAvatarPath || undefined });
+        }
 
         setSuccessMessage(
           shouldUpload
@@ -166,20 +162,12 @@ export const useProfileSettingsForm = ({
           );
         }
       } catch (error) {
-        // Only remove the object when there was no existing avatar. If the user
-        // had one, the failed save still left the newest image at the shared path.
-        if (uploadedPath && !currentAvatarPath) {
-          void deleteAvatarObject(uploadedPath, profile.id).catch(
-            (cleanupError) => {
-              console.warn('Could not delete unused avatar:', cleanupError);
-            },
-          );
-        }
-
+        // The photo is uploaded before the settings request; if that request
+        // fails, the new photo stays at the fixed path and can be retried.
         const data = getApiErrorData(error);
         const field = data?.field;
 
-        if (field === 'avatarUrl' || field === 'avatarPath') {
+        if (field === 'avatarPath') {
           setAvatarError(data?.error ?? errorMessage(error));
         } else if (field && field in values) {
           setFieldError(
