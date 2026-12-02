@@ -375,7 +375,7 @@ The database row never contains the plaintext. The plaintext exists only in Reac
 
 ## Sending attachments
 
-Attachments follow the text message. They are sent sequentially, and **each file becomes its own message**. A single send with one text and three files produces four message rows.
+Attachments follow the text message. Up to **5 files** can be selected per send, they are sent sequentially, and **each file becomes its own message**. A single send with one text and three files produces four message rows.
 
 ```text
 MessageInput
@@ -396,7 +396,7 @@ useSendMessage
 name + size + lastModified + type
 ```
 
-The paperclip accepts multiple files. The selected list is shown above the input and can be edited before sending. `MessageInput` clears the list as soon as Send is pressed.
+The paperclip accepts multiple files, up to **5** at a time. Once 5 files are selected, the “Add More” control is replaced by a “Remove one to add more” hint and the paperclip is disabled. If one picker action selects more files than the remaining slots, only the files that fit are added, an inline error appears, and a browser alert explains the limit. The selected list is shown above the input and can be edited before sending. `MessageInput` clears the list as soon as Send is pressed.
 
 ### 2. Preparing the file
 
@@ -738,9 +738,9 @@ npm run build
 - Group chat is not available in the UI. Group crypto helpers and schema fields remain.
 - There is no message-delete or chat-delete UI in this client.
 - There is no pagination; the open chat loads all messages.
-- Attachments are sent sequentially with no upload progress or cancel button.
+- Attachments are limited to 5 files per send and 10 MB per file, sent sequentially with no upload progress or cancel button.
 - The composer clears immediately, so a failed send requires re-selecting the file.
-- Errors are reported with `window.alert` rather than inline UI.
+- Send failures are reported with `window.alert`; attachment-limit errors also show inline in the composer.
 - There is no offline queue or automatic retry.
 - Attachment file names, MIME types, paths, and key wraps are stored in the plaintext `file:v1` envelope. The file bytes are encrypted; the metadata is not.
 - The crypto uses long-term keypairs with per-message nonces, not a ratchet. A leaked private key can decrypt messages whose encrypted copies or wraps were captured.

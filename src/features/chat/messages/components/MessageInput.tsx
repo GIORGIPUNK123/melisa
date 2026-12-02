@@ -3,6 +3,7 @@ import { Send } from 'lucide-react';
 import { MessageInputAttach } from '@/features/chat/attachments/components/MessageInputAttach';
 import { MessageInputFiles } from '@/features/chat/attachments/components/MessageInputFiles';
 import { useMessageInputFiles } from '@/features/chat/attachments/hooks/useMessageInputFiles';
+import { MAX_ATTACHMENT_FILES } from '@/features/chat/attachments/utils/chatFiles';
 
 interface MessageInputProps {
   onSubmit: (message: string, files: File[]) => void;
@@ -16,6 +17,8 @@ export const MessageInput = ({ onSubmit, disabled }: MessageInputProps) => {
   const {
     selectedFiles,
     hasFiles,
+    fileError,
+    isAtFileLimit,
     fileInputRef,
     handleFileChange,
     removeFile,
@@ -46,6 +49,7 @@ export const MessageInput = ({ onSubmit, disabled }: MessageInputProps) => {
         <div className='flex flex-col w-full min-w-0'>
           <MessageInputFiles
             files={selectedFiles}
+            error={fileError}
             disabled={disabled}
             onAddMore={openFilePicker}
             onRemove={removeFile}
@@ -54,7 +58,12 @@ export const MessageInput = ({ onSubmit, disabled }: MessageInputProps) => {
           <div className='flex min-w-0 w-full items-center gap-1.5 sm:gap-2 md:gap-3'>
             <MessageInputAttach
               inputRef={fileInputRef}
-              disabled={disabled}
+              disabled={disabled || isAtFileLimit}
+              title={
+                isAtFileLimit
+                  ? `Maximum ${MAX_ATTACHMENT_FILES} files per message.`
+                  : `Attach files (max ${MAX_ATTACHMENT_FILES})`
+              }
               onChange={handleFileChange}
               onPick={openFilePicker}
             />
@@ -75,7 +84,7 @@ export const MessageInput = ({ onSubmit, disabled }: MessageInputProps) => {
               type='submit'
               disabled={disabled || (!message.trim() && !hasFiles)}
               aria-label='Send message'
-              className='focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground transition-colors hover:bg-primary/25 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4'
+              className='focus-ring flex h-11 w-13 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground transition-colors hover:bg-primary/25 disabled:cursor-not-allowed disabled:opacity-50 px-4'
             >
               <Send className='w-5 h-5' />
             </button>

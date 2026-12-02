@@ -11,6 +11,7 @@ import { asId, sameId } from '@/shared/utils/ids';
 import { buildEncryptedChatMessageContent } from '@/features/chat/messages/utils/chatCrypto';
 import {
   encodeChatFile,
+  MAX_ATTACHMENT_FILES,
   prepareChatFile,
   sealChatFile,
   uploadChatFile,
@@ -92,7 +93,7 @@ export const useSendMessage = (params: {
 
   const sendMessage = async (messageText: string, files?: File[]) => {
     const text = messageText.trim();
-    const attachments = files ?? [];
+    const attachments = (files ?? []).slice(0, MAX_ATTACHMENT_FILES);
 
     if (!text && attachments.length === 0) return;
     if (!isAuthenticated || !privateKey || !user || !profile) return;

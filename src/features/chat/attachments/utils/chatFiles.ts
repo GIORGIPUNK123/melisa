@@ -15,6 +15,8 @@ import {
 
 export const CHAT_MEDIA_BUCKET = 'chat-media';
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+// A single send can include at most this many attachments.
+export const MAX_ATTACHMENT_FILES = 5;
 
 export type ChatFileKind = 'image' | 'file';
 
