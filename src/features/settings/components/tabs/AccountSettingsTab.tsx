@@ -1,13 +1,13 @@
-import { TextInput } from '../../../../atoms/TextInput';
-import { IconEyeOff, IconLock } from '../../../../atoms/Icon';
-import type { UserT } from '../../../../types';
-import { SettingsActions } from '../SettingsActions';
-import { SettingsMessage } from '../SettingsMessage';
-import { SettingsSection } from '../SettingsSection';
-import { ToggleRow } from '../ToggleRow';
-import { usePasswordSettingsForm } from '../../hooks/usePasswordSettingsForm';
-import { usePrivacySettingsForm } from '../../hooks/usePrivacySettingsForm';
-import type { SettingsUser } from '../../services/settingsService';
+import { TextInput } from '@/atoms/TextInput';
+import { IconEyeOff, IconLock } from '@/atoms/Icon';
+import type { UserT } from '@/types';
+import { SettingsActions } from '@/features/settings/components/SettingsActions';
+import { SettingsMessage } from '@/features/settings/components/SettingsMessage';
+import { SettingsSection } from '@/features/settings/components/SettingsSection';
+import { ToggleRow } from '@/features/settings/components/ToggleRow';
+import { usePasswordSettingsForm } from '@/features/settings/hooks/usePasswordSettingsForm';
+import { usePrivacySettingsForm } from '@/features/settings/hooks/usePrivacySettingsForm';
+import type { SettingsUser } from '@/features/settings/services/settingsService';
 
 // Temporarily hidden behind a disabled control until the flow is ready.
 const APPEAR_OFFLINE_ENABLED = false;

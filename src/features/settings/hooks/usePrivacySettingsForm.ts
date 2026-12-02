@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import * as yup from 'yup';
-import { useForm } from '../../../shared/hooks/useForm';
-import type { UserT } from '../../../types';
+import { useForm } from '@/shared/hooks/useForm';
+import type { UserT } from '@/types';
 import {
   getApiErrorData,
   updateSettings,
   type SettingsUser,
-} from '../services/settingsService';
-import type { PrivacyFormValues } from '../types';
+} from '@/features/settings/services/settingsService';
+import type { PrivacyFormValues } from '@/features/settings/types';
 
 const privacySchema = yup.object({
   appearOffline: yup.boolean().required(),

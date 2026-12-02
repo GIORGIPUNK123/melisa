@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import {
   flushPreferences,
   usePreferencesStore,
-} from '../../../store/usePreferencesStore';
+} from '@/store/usePreferencesStore';
 import {
   loadPreferences,
   savePreferences,
-} from '../services/preferencesService';
+} from '@/features/settings/services/preferencesService';
 
 /**
  * Hydrates appearance/sound preferences from Supabase once per session.

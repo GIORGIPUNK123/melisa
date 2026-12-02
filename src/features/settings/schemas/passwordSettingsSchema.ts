@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import { passwordError, passwordRuleMessage } from '../../auth/passwordPolicy';
+import { passwordError, passwordRuleMessage } from '@/features/auth/passwordPolicy';
 
 type PasswordFields = {
   currentPassword: string;

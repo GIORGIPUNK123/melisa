@@ -3,10 +3,10 @@ import { Check, X } from 'lucide-react';
 import {
   useRequestStore,
   type PendingRequest,
-} from '../../../store/useRequestStore';
-import { useFriendStore } from '../../../store/useFriendStore';
-import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
-import { fetchFriendsList } from '../utils/friendsFunctions';
+} from '@/store/useRequestStore';
+import { useFriendStore } from '@/store/useFriendStore';
+import { useAvatarUrl } from '@/shared/hooks/useAvatarUrl';
+import { fetchFriendsList } from '@/features/friends/utils/friendsFunctions';
 
 const Avatar = ({ request }: { request: PendingRequest }) => {
   const avatarUrl = useAvatarUrl(request.avatarUrl);

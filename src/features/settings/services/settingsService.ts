@@ -1,6 +1,6 @@
 import type { AxiosError } from 'axios';
-import { api } from '../../../api/instance';
-import type { UserT } from '../../../types';
+import { api } from '@/api/instance';
+import type { UserT } from '@/types';
 
 export type SettingsUser = Pick<
   UserT,

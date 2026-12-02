@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
-import { Message } from './Message';
-import { MessageReactionT, MessageT, ReactionTypeT } from '../../../../types';
-import { ChatFilePayload } from '../../attachments/utils/chatFiles';
+import { Message } from '@/features/chat/messages/components/Message';
+import { MessageReactionT, MessageT, ReactionTypeT } from '@/types';
+import { ChatFilePayload } from '@/features/chat/attachments/utils/chatFiles';
 
 export const MessageList = (props: {
   messages: MessageT[];

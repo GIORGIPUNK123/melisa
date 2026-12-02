@@ -1,15 +1,15 @@
-import { useFormInput } from '../shared/hooks/useFormInput';
-import { TextInput } from '../atoms/TextInput';
-import { useAuth } from '../features/auth/hooks/useAuth';
+import { useFormInput } from '@/shared/hooks/useFormInput';
+import { TextInput } from '@/atoms/TextInput';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
-import { Loading } from '../components/Loading';
+import { Loading } from '@/components/Loading';
 import * as yup from 'yup';
-import { registerSchema } from '../features/auth/schemas/registerSchema';
-import { passwordRuleMessage } from '../features/auth/passwordPolicy';
-import { handleBackdropClick } from '../shared/utils/modal';
-import { BrandMark } from '../atoms/BrandMark';
-import { ui } from '../shared/ui';
+import { registerSchema } from '@/features/auth/schemas/registerSchema';
+import { passwordRuleMessage } from '@/features/auth/passwordPolicy';
+import { handleBackdropClick } from '@/shared/utils/modal';
+import { BrandMark } from '@/atoms/BrandMark';
+import { ui } from '@/shared/ui';
 
 const authPrimaryButton =
   'focus-ring inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-background transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-50';

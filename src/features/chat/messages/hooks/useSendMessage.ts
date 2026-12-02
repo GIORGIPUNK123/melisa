@@ -1,20 +1,20 @@
 import type { RealtimeChannel, User } from '@supabase/supabase-js';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
-import { supabase } from '../../../../db/supabase';
+import { supabase } from '@/db/supabase';
 import type {
   ConversationMemberT,
   MessageT,
   PublicProfileT,
-} from '../../../../types';
-import { avatarPathForUser } from '../../../../shared/utils/avatars';
-import { asId, sameId } from '../../../../shared/utils/ids';
-import { buildEncryptedChatMessageContent } from '../utils/chatCrypto';
+} from '@/types';
+import { avatarPathForUser } from '@/shared/utils/avatars';
+import { asId, sameId } from '@/shared/utils/ids';
+import { buildEncryptedChatMessageContent } from '@/features/chat/messages/utils/chatCrypto';
 import {
   encodeChatFile,
   prepareChatFile,
   sealChatFile,
   uploadChatFile,
-} from '../../attachments/utils/chatFiles';
+} from '@/features/chat/attachments/utils/chatFiles';
 
 type SavedMessage = {
   id: string | number;

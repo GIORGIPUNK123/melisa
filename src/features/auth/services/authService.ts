@@ -1,6 +1,6 @@
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../db/supabase';
-import { api } from '../../../api/instance';
+import { supabase } from '@/db/supabase';
+import { api } from '@/api/instance';
 
 export const isInvalidSessionError = (error: unknown): boolean => {
   const authError = error as {

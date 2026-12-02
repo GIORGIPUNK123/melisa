@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import type { IconProps } from '../../../atoms/Icon';
+import type { IconProps } from '@/atoms/Icon';
 
 export const SettingsSection = (props: {
   title: string;

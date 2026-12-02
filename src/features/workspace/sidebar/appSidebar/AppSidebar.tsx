@@ -1,12 +1,12 @@
 import { Bell, Mail, MessageSquare, UsersRound } from 'lucide-react';
-import { SidebarItem } from './SidebarItem';
-import { Logo } from '../../../../atoms/Logo';
-import { UserCircle } from './UserCircle';
+import { SidebarItem } from '@/features/workspace/sidebar/appSidebar/SidebarItem';
+import { Logo } from '@/atoms/Logo';
+import { UserCircle } from '@/features/workspace/sidebar/appSidebar/UserCircle';
 import { useNavigate, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
-import { useAuthStore } from '../../../../store/useAuthStore';
-import { useRequestStore } from '../../../../store/useRequestStore';
-import { useNotificationStore } from '../../../../store/useNotificationStore';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useRequestStore } from '@/store/useRequestStore';
+import { useNotificationStore } from '@/store/useNotificationStore';
 
 export const AppSidebar = () => {
   const avatarUrl = useAuthStore((state) => state.profile?.avatarUrl);

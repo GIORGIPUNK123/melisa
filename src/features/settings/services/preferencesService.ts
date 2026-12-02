@@ -1,5 +1,5 @@
-import { supabase } from '../../../db/supabase';
-import type { AccentT, TextSizeT } from '../../../store/usePreferencesStore';
+import { supabase } from '@/db/supabase';
+import type { AccentT, TextSizeT } from '@/store/usePreferencesStore';
 
 export type PreferencesPatch = {
   accent?: AccentT;

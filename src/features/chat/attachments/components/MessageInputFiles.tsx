@@ -1,5 +1,5 @@
-import { MessageInputAttachment } from './MessageInputAttachment';
-import { messageFileKey } from '../hooks/useMessageInputFiles';
+import { MessageInputAttachment } from '@/features/chat/attachments/components/MessageInputAttachment';
+import { messageFileKey } from '@/features/chat/attachments/hooks/useMessageInputFiles';
 
 export const MessageInputFiles = (props: {
   files: File[];

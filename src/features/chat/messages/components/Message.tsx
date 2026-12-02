@@ -1,17 +1,17 @@
 import { Reply } from 'lucide-react';
 import { useMemo } from 'react';
-import { MessageReactionT, MessageT, ReactionTypeT } from '../../../../types';
-import { ChatAttachment } from '../../attachments/components/ChatAttachment';
+import { MessageReactionT, MessageT, ReactionTypeT } from '@/types';
+import { ChatAttachment } from '@/features/chat/attachments/components/ChatAttachment';
 import {
   ChatFilePayload,
   readChatFile,
-} from '../../attachments/utils/chatFiles';
-import { useAuthStore } from '../../../../store/useAuthStore';
+} from '@/features/chat/attachments/utils/chatFiles';
+import { useAuthStore } from '@/store/useAuthStore';
 import {
   groupReactions,
   ReactionBadges,
   ReactionPicker,
-} from './MessageReactions';
+} from '@/features/chat/messages/components/MessageReactions';
 
 export const Message = (props: {
   message: MessageT;

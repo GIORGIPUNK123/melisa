@@ -1,19 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
-import { Loading } from '../components/Loading';
-import { useAuth } from '../features/auth/hooks/useAuth';
-import { UnlockWithPassword } from '../features/auth/components/UnlockWithPassword';
-import { useAudioNotification } from '../features/notifications/hooks/useAudioNotification';
-import { AppSidebar } from '../features/workspace/sidebar/appSidebar/AppSidebar';
-import { useChatStore } from '../store/useChatStore';
-import { usePresence } from '../shared/hooks/usePresence';
-import { useGlobalChatSync } from '../features/chat/hooks/useGlobalChatSync';
-import { ChatArea } from '../features/chat/components/ChatArea';
-import { supabase } from '../db/supabase';
-import { fetchConversations } from '../features/chat/utils/conversationFunctions';
-import { usePendingRequestsSync } from '../features/friends/hooks/usePendingRequests';
-import { useNotificationsSync } from '../features/notifications/hooks/useNotifications';
-import { NotificationToast } from '../features/notifications/components/NotificationToast';
+import { Loading } from '@/components/Loading';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { UnlockWithPassword } from '@/features/auth/components/UnlockWithPassword';
+import { useAudioNotification } from '@/features/notifications/hooks/useAudioNotification';
+import { AppSidebar } from '@/features/workspace/sidebar/appSidebar/AppSidebar';
+import { useChatStore } from '@/store/useChatStore';
+import { usePresence } from '@/shared/hooks/usePresence';
+import { useGlobalChatSync } from '@/features/chat/hooks/useGlobalChatSync';
+import { useConversations } from '@/features/chat/hooks/useConversations';
+import { ChatArea } from '@/features/chat/components/ChatArea';
+import { usePendingRequestsSync } from '@/features/friends/hooks/usePendingRequests';
+import { useNotificationsSync } from '@/features/notifications/hooks/useNotifications';
+import { NotificationToast } from '@/features/notifications/components/NotificationToast';
 
 const LiveDataSync = ({ userId }: { userId: string }) => {
   usePendingRequestsSync(userId);
@@ -39,8 +38,7 @@ export const Main = (props: { onlineUserIds: Set<string> }) => {
   const [unlocking, setUnlocking] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  const { conversations, setConversations, activeConversationId } =
-    useChatStore();
+  const { conversations, activeConversationId } = useChatStore();
 
   const { ensureEnabled: ensureMessageSoundEnabled } =
     useAudioNotification('ui/success_bling');
@@ -49,6 +47,7 @@ export const Main = (props: { onlineUserIds: Set<string> }) => {
   );
 
   useGlobalChatSync(user?.id);
+  useConversations();
   const activeUserId =
     user && user !== null && privateKey && isLoadingSession === false
       ? user.id
@@ -57,15 +56,6 @@ export const Main = (props: { onlineUserIds: Set<string> }) => {
 
   useEffect(() => {
     if (user === null) navigate('/login');
-  }, [user]);
-
-  useEffect(() => {
-    const loadConversations = async () => {
-      if (!user?.id) return;
-      const data = await fetchConversations(supabase, user.id);
-      setConversations(data);
-    };
-    loadConversations();
   }, [user]);
 
   const activeConversation = conversations.find(

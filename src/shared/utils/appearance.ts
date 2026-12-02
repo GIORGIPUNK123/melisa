@@ -1,4 +1,4 @@
-import type { AccentT, TextSizeT } from '../../store/usePreferencesStore';
+import type { AccentT, TextSizeT } from '@/store/usePreferencesStore';
 
 export const applyAppearance = (accent: AccentT, textSize: TextSizeT) => {
   const root = document.documentElement;

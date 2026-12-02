@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { api } from '../api/instance';
+import { api } from '@/api/instance';
 
 export interface PendingRequest {
   friendshipId: string;

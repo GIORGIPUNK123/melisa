@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { supabase } from '../db/supabase';
-import { NotificationT } from '../types';
+import { supabase } from '@/db/supabase';
+import { NotificationT } from '@/types';
 
 interface NotificationStore {
   notifications: NotificationT[];

@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
-import { api } from '../../../api/instance';
-import { supabase } from '../../../db/supabase';
-import { useRequestStore, PendingRequest } from '../../../store/useRequestStore';
+import { api } from '@/api/instance';
+import { supabase } from '@/db/supabase';
+import { useRequestStore, PendingRequest } from '@/store/useRequestStore';
 
 /**
  * Standalone fetch so a panel can refresh the list without mounting a second

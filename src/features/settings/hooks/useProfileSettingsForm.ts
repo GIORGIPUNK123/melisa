@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
-import { useForm } from '../../../shared/hooks/useForm';
+import { useForm } from '@/shared/hooks/useForm';
 import {
   clearAvatarUrlCache,
   deleteAvatarObject,
   uploadAvatar,
   validateAvatarFile,
-} from '../../../shared/utils/avatars';
-import type { UserT } from '../../../types';
-import { createProfileSettingsSchema } from '../schemas/profileSettingsSchema';
+} from '@/shared/utils/avatars';
+import type { UserT } from '@/types';
+import { createProfileSettingsSchema } from '@/features/settings/schemas/profileSettingsSchema';
 import {
   getApiErrorData,
   updateSettings,
   type SettingsUser,
   type UpdateSettingsPayload,
-} from '../services/settingsService';
-import type { ProfileFormValues } from '../types';
+} from '@/features/settings/services/settingsService';
+import type { ProfileFormValues } from '@/features/settings/types';
 
 // Backend email updates are disabled until both the auth email and the users
 // table can be changed together, so never send this field from the client.

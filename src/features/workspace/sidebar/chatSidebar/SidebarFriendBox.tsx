@@ -1,5 +1,5 @@
-import { FriendT } from '../../../../types';
-import { SidebarChatUserCircle } from './SidebarChatUserCircle';
+import { FriendT } from '@/types';
+import { SidebarChatUserCircle } from '@/features/workspace/sidebar/chatSidebar/SidebarChatUserCircle';
 
 export const SidebarFriendBox = (props: {
   active: boolean;

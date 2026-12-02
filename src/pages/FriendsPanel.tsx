@@ -1,13 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useAuth } from '../features/auth/hooks/useAuth';
-import { useFriendsList } from '../features/friends/hooks/useFriendsList';
-import { useChatStore } from '../store/useChatStore';
-import { fetchConversations } from '../features/chat/utils/conversationFunctions';
-import { supabase } from '../db/supabase';
-import { PanelSidebar } from '../features/workspace/sidebar/PanelSidebar';
-import { useFriendStore } from '../store/useFriendStore';
-// import { getOrCreateConversationApi } from '../features/friends/utils/friendsFunctions';
-import { AddFriendsModal } from '../features/friends/modals/AddFriendsModal';
+import { useCallback, useState } from 'react';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useFriendsList } from '@/features/friends/hooks/useFriendsList';
+import { useChatStore } from '@/store/useChatStore';
+import { PanelSidebar } from '@/features/workspace/sidebar/PanelSidebar';
+import { useFriendStore } from '@/store/useFriendStore';
+// import { getOrCreateConversationApi } from '@/features/friends/utils/friendsFunctions';
+import { AddFriendsModal } from '@/features/friends/modals/AddFriendsModal';
 
 export const FriendsPanel = (props: { onlineUserIds: Set<string> }) => {
   const { user } = useAuth();
@@ -18,12 +16,7 @@ export const FriendsPanel = (props: { onlineUserIds: Set<string> }) => {
     [fetchFriends],
   );
 
-  const {
-    conversations,
-    // isLoading: isLoadingChats,
-    setConversations,
-    activeConversationId,
-  } = useChatStore();
+  const { conversations, activeConversationId } = useChatStore();
   const friends = useFriendStore((state) => state.friends);
   const handleFriendClick = async (conversationId: number) => {
     try {
@@ -36,24 +29,6 @@ export const FriendsPanel = (props: { onlineUserIds: Set<string> }) => {
       console.error('Error getting or creating conversation:', error);
     }
   };
-  useEffect(() => {
-    let isMounted = true;
-    const loadConversations = async () => {
-      if (!user) return;
-      // Skip fetching if conversations already exist in store
-      if (useChatStore.getState().conversations.length > 0) return;
-
-      const data = await fetchConversations(supabase, user.id);
-      if (isMounted) {
-        setConversations(data);
-      }
-    };
-    loadConversations();
-    return () => {
-      isMounted = false;
-    };
-  }, [user, setConversations]);
-
   const activeConversation = conversations.find(
     (conv) => conv.id === activeConversationId,
   );

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { supabase } from '../../../db/supabase';
-import { sameId } from '../../../shared/utils/ids';
-import { useChatStore } from '../../../store/useChatStore';
-import { useAudioNotification } from '../../notifications/hooks/useAudioNotification';
-import type { ConversationMemberT } from '../../../types';
+import { supabase } from '@/db/supabase';
+import { sameId } from '@/shared/utils/ids';
+import { useChatStore } from '@/store/useChatStore';
+import { useAudioNotification } from '@/features/notifications/hooks/useAudioNotification';
+import type { ConversationMemberT } from '@/types';
 
 export const useGlobalChatSync = (userId: string | undefined) => {
   const handleIncomingMessage = useChatStore(

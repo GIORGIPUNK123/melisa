@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { useNotificationStore } from '../../../store/useNotificationStore';
-import { useAudioNotification } from '../hooks/useAudioNotification';
-import { IconInfo, IconUsers, IconX } from '../../../atoms/Icon';
+import { useNotificationStore } from '@/store/useNotificationStore';
+import { useAudioNotification } from '@/features/notifications/hooks/useAudioNotification';
+import { IconInfo, IconUsers, IconX } from '@/atoms/Icon';
 
 export const NotificationToast = () => {
   const toast = useNotificationStore((state) => state.toast);

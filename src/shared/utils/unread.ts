@@ -1,4 +1,4 @@
-import type { ConversationT } from '../../types';
+import type { ConversationT } from '@/types';
 
 export const isConversationUnread = (
   conversation: ConversationT,

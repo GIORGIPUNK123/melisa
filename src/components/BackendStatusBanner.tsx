@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api/instance';
-import { APP_NAME } from '../shared/constants';
+import { api } from '@/api/instance';
+import { APP_NAME } from '@/shared/constants';
 
 const isBackendUnavailable = (error: any) => {
   return (

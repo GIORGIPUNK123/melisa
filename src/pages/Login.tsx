@@ -1,12 +1,12 @@
-import { useFormInput } from '../shared/hooks/useFormInput';
-import { TextInput } from '../atoms/TextInput';
-import { useAuth } from '../features/auth/hooks/useAuth';
+import { useFormInput } from '@/shared/hooks/useFormInput';
+import { TextInput } from '@/atoms/TextInput';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
-import { Loading } from '../components/Loading';
-import { BrandMark } from '../atoms/BrandMark';
-import { ForgotPasswordModal } from '../features/auth/components/ForgotPasswordModal';
-import { useAudioNotification } from '../features/notifications/hooks/useAudioNotification';
+import { Loading } from '@/components/Loading';
+import { BrandMark } from '@/atoms/BrandMark';
+import { ForgotPasswordModal } from '@/features/auth/components/ForgotPasswordModal';
+import { useAudioNotification } from '@/features/notifications/hooks/useAudioNotification';
 
 const authPrimaryButton =
   'focus-ring inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-background transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-50';

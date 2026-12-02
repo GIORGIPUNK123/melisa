@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { TextInput } from '../../../../atoms/TextInput';
-import { IconUser } from '../../../../atoms/Icon';
-import { useAvatarUrl } from '../../../../shared/hooks/useAvatarUrl';
-import { avatarPathForUser } from '../../../../shared/utils/avatars';
-import type { UserT } from '../../../../types';
-import { SettingsActions } from '../SettingsActions';
-import { SettingsMessage } from '../SettingsMessage';
-import { SettingsSection } from '../SettingsSection';
-import { useProfileSettingsForm } from '../../hooks/useProfileSettingsForm';
-import type { SettingsUser } from '../../services/settingsService';
+import { TextInput } from '@/atoms/TextInput';
+import { IconUser } from '@/atoms/Icon';
+import { useAvatarUrl } from '@/shared/hooks/useAvatarUrl';
+import { avatarPathForUser } from '@/shared/utils/avatars';
+import type { UserT } from '@/types';
+import { SettingsActions } from '@/features/settings/components/SettingsActions';
+import { SettingsMessage } from '@/features/settings/components/SettingsMessage';
+import { SettingsSection } from '@/features/settings/components/SettingsSection';
+import { useProfileSettingsForm } from '@/features/settings/hooks/useProfileSettingsForm';
+import type { SettingsUser } from '@/features/settings/services/settingsService';
 
 // Temporarily disabled until email changes are synchronized between
 // Supabase Auth and the users table.

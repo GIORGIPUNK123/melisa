@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
-import { IconArrowLeft, IconLogOut } from '../../../atoms/Icon';
-import { useAuth } from '../../auth/hooks/useAuth';
+import { IconArrowLeft, IconLogOut } from '@/atoms/Icon';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 export const SettingsHeader = () => {
   const navigate = useNavigate();

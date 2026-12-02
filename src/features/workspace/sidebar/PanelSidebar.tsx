@@ -1,14 +1,14 @@
 import { RefreshCw, Settings, UserPlus } from 'lucide-react';
-import { ListSkeleton } from '../../../components/layout/ListSkeleton';
-import { useChatStore } from '../../../store/useChatStore';
-import { ConversationT, FriendT } from '../../../types';
-import { SidebarChatBox } from './chatSidebar/SidebarChatBox';
-import { SidebarFriendBox } from './chatSidebar/SidebarFriendBox';
+import { ListSkeleton } from '@/components/layout/ListSkeleton';
+import { useChatStore } from '@/store/useChatStore';
+import { ConversationT, FriendT } from '@/types';
+import { SidebarChatBox } from '@/features/workspace/sidebar/chatSidebar/SidebarChatBox';
+import { SidebarFriendBox } from '@/features/workspace/sidebar/chatSidebar/SidebarFriendBox';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { isConversationUnread } from '../../../shared/utils/unread';
-import { PullToRefresh, type PullToRefreshHandle } from './PullToRefresh';
-import { useRefreshConversations } from '../../chat/hooks/useRefreshConversations';
+import { isConversationUnread } from '@/shared/utils/unread';
+import { PullToRefresh, type PullToRefreshHandle } from '@/features/workspace/sidebar/PullToRefresh';
+import { useRefreshConversations } from '@/features/chat/hooks/useRefreshConversations';
 
 const SidebarTab = (props: {
   name: string;

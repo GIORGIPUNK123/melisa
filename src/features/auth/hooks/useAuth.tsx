@@ -1,4 +1,4 @@
-import { useAuthStore } from '../../../store/useAuthStore';
+import { useAuthStore } from '@/store/useAuthStore';
 
 export const useAuth = () => {
   return {
@@ -9,6 +9,7 @@ export const useAuth = () => {
     isResolvingPrivateKey: useAuthStore((s) => s.isResolvingPrivateKey),
     isLoadingSession: useAuthStore((s) => s.isLoadingSession),
 
+    setProfile: useAuthStore((s) => s.setProfile),
     authLogin: useAuthStore((s) => s.authLogin),
     authLogout: useAuthStore((s) => s.authLogout),
     authRegister: useAuthStore((s) => s.authRegister),

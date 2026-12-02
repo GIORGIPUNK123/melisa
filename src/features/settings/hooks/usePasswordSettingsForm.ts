@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useForm } from '../../../shared/hooks/useForm';
-import { useAuth } from '../../auth/hooks/useAuth';
-import { passwordSettingsSchema } from '../schemas/passwordSettingsSchema';
-import type { PasswordFormValues } from '../types';
+import { useForm } from '@/shared/hooks/useForm';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { passwordSettingsSchema } from '@/features/settings/schemas/passwordSettingsSchema';
+import type { PasswordFormValues } from '@/features/settings/types';
 
 const EMPTY_PASSWORD_VALUES: PasswordFormValues = {
   currentPassword: '',

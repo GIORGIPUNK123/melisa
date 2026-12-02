@@ -4,7 +4,7 @@ import {
   type LibrarySoundName,
   type SoundOptions,
 } from 'react-sounds';
-import { usePreferencesStore } from '../../../store/usePreferencesStore';
+import { usePreferencesStore } from '@/store/usePreferencesStore';
 
 // Keep a stable reference: useSound's `play` depends on this object, so
 // recreating it on every render would make `playSound` unstable and cause

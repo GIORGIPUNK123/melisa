@@ -1,24 +1,18 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router';
-import { Loading } from '../../../components/Loading';
-import { useAuthStore } from '../../../store/useAuthStore';
-import { useAuth } from '../../auth/hooks/useAuth';
-import { useCurrentUserProfile } from '../../friends/hooks/useCurrentUserProfile';
-import { SettingsHeader } from '../components/SettingsHeader';
-import { SettingsSidebar } from '../components/SettingsSidebar';
-import { AccountSettingsTab } from '../components/tabs/AccountSettingsTab';
-import { AppearanceSettingsTab } from '../components/tabs/AppearanceSettingsTab';
-import { NotificationsSettingsTab } from '../components/tabs/NotificationsSettingsTab';
-import { ProfileSettingsTab } from '../components/tabs/ProfileSettingsTab';
-import type { SettingsUser } from '../services/settingsService';
-import type { SettingsTabT } from '../types';
+import { Loading } from '@/components/Loading';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { SettingsHeader } from '@/features/settings/components/SettingsHeader';
+import { SettingsSidebar } from '@/features/settings/components/SettingsSidebar';
+import { AccountSettingsTab } from '@/features/settings/components/tabs/AccountSettingsTab';
+import { AppearanceSettingsTab } from '@/features/settings/components/tabs/AppearanceSettingsTab';
+import { NotificationsSettingsTab } from '@/features/settings/components/tabs/NotificationsSettingsTab';
+import { ProfileSettingsTab } from '@/features/settings/components/tabs/ProfileSettingsTab';
+import type { SettingsUser } from '@/features/settings/services/settingsService';
+import type { SettingsTabT } from '@/features/settings/types';
 
 export const SettingsPage = () => {
-  const { user } = useAuth();
-  const userId = user?.id;
-  const { profile, setProfile } = useCurrentUserProfile(userId);
-  console.log('profile', profile);
-  const setAuthProfile = useAuthStore((state) => state.setProfile);
+  const { user, profile, setProfile } = useAuth();
   const [activeTab, setActiveTab] = useState<SettingsTabT>('profile');
 
   if (!user) return <Navigate to='/login' replace />;
@@ -26,7 +20,6 @@ export const SettingsPage = () => {
 
   const handleSaved = (updated: SettingsUser) => {
     setProfile((prev) => (prev ? { ...prev, ...updated } : prev));
-    setAuthProfile((prev) => (prev ? { ...prev, ...updated } : prev));
   };
 
   return (

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { IconCheck, IconMoon } from '../../../../atoms/Icon';
+import { IconCheck, IconMoon } from '@/atoms/Icon';
 import {
   usePreferencesStore,
   type AccentT,
   type TextSizeT,
-} from '../../../../store/usePreferencesStore';
-import { SettingsSection } from '../SettingsSection';
+} from '@/store/usePreferencesStore';
+import { SettingsSection } from '@/features/settings/components/SettingsSection';
 
 const ACCENTS: { value: AccentT; label: string; swatch: string }[] = [
   { value: 'teal', label: 'Teal', swatch: '#65e0c1' },

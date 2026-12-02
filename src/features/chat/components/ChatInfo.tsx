@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Bell, BellOff, X } from 'lucide-react';
-import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
-import { ConversationT } from '../../../types';
+import { useAvatarUrl } from '@/shared/hooks/useAvatarUrl';
+import { ConversationT } from '@/types';
 
 const Avatar = (props: {
   src?: string | null;

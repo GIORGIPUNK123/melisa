@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import type { NotificationT } from '../../../types';
-import { handleBackdropClick } from '../../../shared/utils/modal';
+import type { NotificationT } from '@/types';
+import { handleBackdropClick } from '@/shared/utils/modal';
 import {
   IconInfo,
   IconMessage,
   IconSettings,
   IconUsers,
   IconX,
-} from '../../../atoms/Icon';
+} from '@/atoms/Icon';
 
 const typeIcon = (type: string) => {
   switch (type) {

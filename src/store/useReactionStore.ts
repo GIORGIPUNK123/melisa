@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { MessageReactionT, ReactionTypeT } from '../types';
+import { MessageReactionT, ReactionTypeT } from '@/types';
 
 export const useReactionStore = create<{
   catalog: ReactionTypeT[];

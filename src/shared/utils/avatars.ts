@@ -1,4 +1,4 @@
-import { supabase } from '../../db/supabase';
+import { supabase } from '@/db/supabase';
 
 export const AVATAR_BUCKET = 'avatars';
 export const AVATAR_SIGNED_URL_TTL = 60 * 60;

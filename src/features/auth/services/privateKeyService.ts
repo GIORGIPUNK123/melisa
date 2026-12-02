@@ -1,8 +1,8 @@
 import argon2 from 'argon2-browser/dist/argon2-bundled.min.js';
 import { encodeBase64 } from 'tweetnacl-ts';
-import { api } from '../../../api/instance';
-import { AESGCMDecrypt, AESGCMEncrypt } from '../utils/cryptoFunctions';
-import { passwordError } from '../passwordPolicy';
+import { api } from '@/api/instance';
+import { AESGCMDecrypt, AESGCMEncrypt } from '@/features/auth/utils/cryptoFunctions';
+import { passwordError } from '@/features/auth/passwordPolicy';
 
 type UserData = {
   encrypted_private_key: string;

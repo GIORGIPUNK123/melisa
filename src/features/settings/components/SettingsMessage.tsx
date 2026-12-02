@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { IconCheck, IconInfo } from '../../../atoms/Icon';
+import { IconCheck, IconInfo } from '@/atoms/Icon';
 
 export const SettingsMessage = (props: {
   tone: 'error' | 'success';

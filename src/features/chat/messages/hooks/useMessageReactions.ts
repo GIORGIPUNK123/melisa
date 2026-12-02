@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
-import { MessageReactionT } from '../../../../types';
-import { useReactionStore } from '../../../../store/useReactionStore';
-import { supabase } from '../../../../db/supabase';
+import { MessageReactionT } from '@/types';
+import { useReactionStore } from '@/store/useReactionStore';
+import { supabase } from '@/db/supabase';
 import {
   addReaction,
   fetchReactionCatalog,
   fetchReactionsForConversation,
   removeReaction,
-} from '../utils/reactionFunctions';
+} from '@/features/chat/messages/utils/reactionFunctions';
 
 export const useMessageReactions = (
   conversationId: number | null | undefined,

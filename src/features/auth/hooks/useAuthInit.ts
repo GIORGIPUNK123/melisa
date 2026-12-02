@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { supabase } from '../../../db/supabase';
-import { useAuthStore } from '../../../store/useAuthStore';
+import { supabase } from '@/db/supabase';
+import { useAuthStore } from '@/store/useAuthStore';
 
 export const useInitAuth = () => {
   const initializeAuth = useAuthStore((s) => s.initializeAuth);

@@ -1,4 +1,4 @@
-import { APP_NAME } from '../shared/constants';
+import { APP_NAME } from '@/shared/constants';
 
 type Props = {
   align?: 'center' | 'left';

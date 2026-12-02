@@ -1,5 +1,5 @@
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../db/supabase';
+import { supabase } from '@/db/supabase';
 
 export const useConversationMute = (params: {
   conversationId: string | number;

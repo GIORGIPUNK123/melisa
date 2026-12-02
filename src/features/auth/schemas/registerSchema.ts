@@ -1,6 +1,6 @@
 import * as yup from 'yup';
-import { passwordError, passwordRuleMessage } from '../passwordPolicy';
-import { usernameField } from './usernameField';
+import { passwordError, passwordRuleMessage } from '@/features/auth/passwordPolicy';
+import { usernameField } from '@/features/auth/schemas/usernameField';
 
 export const registerSchema = yup.object().shape({
   username: usernameField(),

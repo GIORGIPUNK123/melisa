@@ -1,7 +1,7 @@
-import { IconBell, IconVolume } from '../../../../atoms/Icon';
-import { usePreferencesStore } from '../../../../store/usePreferencesStore';
-import { SettingsSection } from '../SettingsSection';
-import { ToggleRow } from '../ToggleRow';
+import { IconBell, IconVolume } from '@/atoms/Icon';
+import { usePreferencesStore } from '@/store/usePreferencesStore';
+import { SettingsSection } from '@/features/settings/components/SettingsSection';
+import { ToggleRow } from '@/features/settings/components/ToggleRow';
 
 export const NotificationsSettingsTab = () => {
   const soundsMuted = usePreferencesStore(

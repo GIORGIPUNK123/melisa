@@ -1,6 +1,6 @@
 // src/store/useFriendStore.ts
 import { create } from 'zustand';
-import { FriendT } from '../types';
+import { FriendT } from '@/types';
 
 interface FriendStore {
   friends: FriendT[];

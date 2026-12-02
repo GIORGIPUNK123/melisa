@@ -1,5 +1,5 @@
-import { handleBackdropClick } from '../../shared/utils/modal';
-import { ui } from '../../shared/ui';
+import { handleBackdropClick } from '@/shared/utils/modal';
+import { ui } from '@/shared/ui';
 
 export const ConfirmModal = (props: {
   isOpen: boolean;

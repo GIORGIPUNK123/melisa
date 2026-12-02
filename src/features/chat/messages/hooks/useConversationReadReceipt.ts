@@ -6,9 +6,9 @@ import {
   type SetStateAction,
 } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../../db/supabase';
-import { sameId } from '../../../../shared/utils/ids';
-import type { ConversationMemberT, MessageT } from '../../../../types';
+import { supabase } from '@/db/supabase';
+import { sameId } from '@/shared/utils/ids';
+import type { ConversationMemberT, MessageT } from '@/types';
 
 export const useConversationReadReceipt = (params: {
   conversationId: string | number;

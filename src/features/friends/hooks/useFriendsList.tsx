@@ -1,12 +1,12 @@
 // src/features/friends/hooks/useFriendsList.ts
 import { useCallback, useEffect, useRef } from 'react';
-import { supabase } from '../../../db/supabase';
-import { useFriendStore } from '../../../store/useFriendStore';
+import { supabase } from '@/db/supabase';
+import { useFriendStore } from '@/store/useFriendStore';
 import {
   fetchFriendsList,
   getOrCreateConversationApi,
   removeFriendApi,
-} from '../utils/friendsFunctions';
+} from '@/features/friends/utils/friendsFunctions';
 
 export const useFriendsList = (
   userId: string | undefined,

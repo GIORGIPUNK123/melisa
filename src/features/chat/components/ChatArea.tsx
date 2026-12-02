@@ -1,13 +1,13 @@
-import { useAuth } from '../../../features/auth/hooks/useAuth';
-import { EmptyChatState } from './EmptyChatState';
-import { ConversationT } from '../../../types';
-import { useMessages } from '../messages/hooks/useMessages';
-import { MessageList } from '../messages/components/MessageList';
-import { ChatHeader } from './ChatHeader';
-import { MessageInput } from '../messages/components/MessageInput';
-import { ChatInfo } from './ChatInfo';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { EmptyChatState } from '@/features/chat/components/EmptyChatState';
+import { ConversationT } from '@/types';
+import { useMessages } from '@/features/chat/messages/hooks/useMessages';
+import { MessageList } from '@/features/chat/messages/components/MessageList';
+import { ChatHeader } from '@/features/chat/components/ChatHeader';
+import { MessageInput } from '@/features/chat/messages/components/MessageInput';
+import { ChatInfo } from '@/features/chat/components/ChatInfo';
 import { useState } from 'react';
-import { useMessageReactions } from '../messages/hooks/useMessageReactions';
+import { useMessageReactions } from '@/features/chat/messages/hooks/useMessageReactions';
 
 export const ChatArea = (props: {
   conversation?: ConversationT;

@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import {
   savePreferences,
   type PreferencesPatch,
-} from '../features/settings/services/preferencesService';
+} from '@/features/settings/services/preferencesService';
 
 export type AccentT = 'teal' | 'blue' | 'violet' | 'rose';
 export type TextSizeT = 'small' | 'default' | 'large';

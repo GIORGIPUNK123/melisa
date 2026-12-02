@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaceSlightlySmilingPlus } from 'lucide-react';
-import { MessageReactionT, ReactionTypeT } from '../../../../types';
+import { MessageReactionT, ReactionTypeT } from '@/types';
 
 export interface GroupedReaction {
   reactionId: string;

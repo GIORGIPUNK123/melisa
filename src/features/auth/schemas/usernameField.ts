@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import { usernameExists } from '../services/authService';
+import { usernameExists } from '@/features/auth/services/authService';
 
 /**
  * Username rules shared by registration and settings.

@@ -1,5 +1,5 @@
-import { BrandMark } from '../../../atoms/BrandMark';
-import { IconLock } from '../../../atoms/Icon';
+import { BrandMark } from '@/atoms/BrandMark';
+import { IconLock } from '@/atoms/Icon';
 const ui = {
   input:
     'h-11 w-full min-w-0 rounded-xl border border-border/80 bg-surface/80 px-3.5 text-[16px] text-foreground placeholder:text-subtle outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-[15px]',

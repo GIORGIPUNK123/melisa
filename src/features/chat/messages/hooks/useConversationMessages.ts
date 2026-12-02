@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../../db/supabase';
-import { ConversationMemberT, MessageT } from '../../../../types';
-import { decryptChatMessageContent } from '../utils/chatCrypto';
+import { supabase } from '@/db/supabase';
+import { ConversationMemberT, MessageT } from '@/types';
+import { decryptChatMessageContent } from '@/features/chat/messages/utils/chatCrypto';
 import {
   fetchConversationMembers,
   fetchConversationMessages,
-} from '../utils/messageFunctions';
-import { sameId } from '../../../../shared/utils/ids';
+} from '@/features/chat/messages/utils/messageFunctions';
+import { sameId } from '@/shared/utils/ids';
 import {
   decryptAndMapMessages,
   mapMembers,
   mergeMessages,
-} from '../utils/messageMappers';
-import { useConversationRealtime } from './useConversationRealtime';
+} from '@/features/chat/messages/utils/messageMappers';
+import { useConversationRealtime } from '@/features/chat/messages/hooks/useConversationRealtime';
 
 export const useConversationMessages = (
   conversationId: string | number,

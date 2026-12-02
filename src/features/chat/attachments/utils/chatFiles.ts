@@ -5,13 +5,13 @@ import {
   secretbox,
   secretbox_open,
 } from 'tweetnacl-ts';
-import { supabase } from '../../../../db/supabase';
-import { ConversationMemberT } from '../../../../types';
-import { sameId } from '../../../../shared/utils/ids';
+import { supabase } from '@/db/supabase';
+import { ConversationMemberT } from '@/types';
+import { sameId } from '@/shared/utils/ids';
 import {
   unwrapGroupKey,
   wrapGroupKey,
-} from '../../messages/utils/chatCrypto';
+} from '@/features/chat/messages/utils/chatCrypto';
 
 export const CHAT_MEDIA_BUCKET = 'chat-media';
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;

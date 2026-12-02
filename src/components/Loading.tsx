@@ -1,4 +1,4 @@
-import { Logo } from '../atoms/Logo';
+import { Logo } from '@/atoms/Logo';
 
 export const Loading = () => {
   return (

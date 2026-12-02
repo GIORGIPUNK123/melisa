@@ -5,7 +5,7 @@ import {
   isAvatarStoragePath,
   resolveAvatarUrl,
   subscribeToAvatarUpdates,
-} from '../utils/avatars';
+} from '@/shared/utils/avatars';
 
 const initialUrl = (source?: string | null): string | null => {
   const value = source?.trim();

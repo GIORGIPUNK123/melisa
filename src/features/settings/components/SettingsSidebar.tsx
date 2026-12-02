@@ -5,8 +5,8 @@ import {
   IconMoon,
   IconUser,
   type IconProps,
-} from '../../../atoms/Icon';
-import type { SettingsTabT } from '../types';
+} from '@/atoms/Icon';
+import type { SettingsTabT } from '@/features/settings/types';
 
 type SettingsTab = {
   id: SettingsTabT;

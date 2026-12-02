@@ -1,5 +1,5 @@
-import { api } from '../../../api/instance';
-import { FriendT } from '../../../types';
+import { api } from '@/api/instance';
+import { FriendT } from '@/types';
 
 export const fetchFriendsList = async (): Promise<FriendT[]> => {
   try {

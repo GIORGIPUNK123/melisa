@@ -1,6 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
-import { avatarPathForUser } from '../../../shared/utils/avatars';
-import { ConversationT } from '../../../types';
+import { avatarPathForUser } from '@/shared/utils/avatars';
+import { ConversationT } from '@/types';
 
 export const fetchConversations = async (
   supabase: SupabaseClient,

@@ -63,55 +63,56 @@ New passwords must be at least 6 characters and include a number. Change that ru
 
 ## Encryption
 
-All of this is in `src/features/chat/utils/chatCrypto.ts`.
+All of this is in `src/features/chat/messages/utils/chatCrypto.ts`.
 
 **Direct chat.** A message is encrypted twice with `nacl.box`, once for the sender and once for the other person. The stored text looks like `enc:v2:...`. Both people can read it later. Older `enc:v1:` messages only have the recipient copy.
 
 **Group chat.** The browser creates one random group key. That key is sealed for every member with `nacl.box` and sent to the API as envelopes. The API stores the envelopes. It does not learn the group key. Group message text looks like `enc:g1:...` and is encrypted with `nacl.secretbox`.
 
-**Files.** Photos, SVGs, zip files, and other attachments are encrypted once with `nacl.secretbox`, then uploaded to the private Supabase bucket `chat-media`. The message row stores `file:v1:` plus the file path and the key material, not the file itself. Groups seal the file with the group key. Direct chats seal a one-off key for each person. `kind` is `image` for pictures, including SVG, and `file` for everything else. The code is in `src/features/chat/utils/chatFiles.ts`. Files must be under 10 MB. Large photos are resized first. SVG, GIF, and other files are stored as they are. Deleting your own message, clearing a group, or deleting a group also removes the file from storage. Leaving a chat only hides it for you.
+**Files.** Photos, SVGs, zip files, and other attachments are encrypted once with `nacl.secretbox`, then uploaded to the private Supabase bucket `chat-media`. The message row stores `file:v1:` plus the file path and the key material, not the file itself. Groups seal the file with the group key. Direct chats seal a one-off key for each person. `kind` is `image` for pictures, including SVG, and `file` for everything else. The code is in `src/features/chat/attachments/utils/chatFiles.ts`. Files must be under 10 MB. Large photos are resized first. SVG, GIF, and other files are stored as they are. Deleting your own message, clearing a group, or deleting a group also removes the file from storage. Leaving a chat only hides it for you.
 
-The paperclip attaches any file. The camera takes a photo, and Flip camera switches between the front and back camera. Tapping a file asks before it downloads. Your own messages have a menu that deletes the text, image, or file for everyone in the chat.
+The paperclip attaches any file. Tapping a file asks before it downloads. Your own messages have a menu that deletes the text, image, or file for everyone in the chat.
 
-Sending and loading messages is `src/features/chat/hooks/useMessages.ts`. It writes rows straight to the Supabase `messages` table. Deleting one of your own messages calls `DELETE /api/conversations/:conversationId/messages/:messageId` so the API can remove the row and any `chat-media` object.
+Sending and loading messages is `src/features/chat/messages/hooks/useMessages.ts`. It writes rows straight to the Supabase `messages` table. Deleting one of your own messages calls `DELETE /api/conversations/:conversationId/messages/:messageId` so the API can remove the row and any `chat-media` object.
 
 ## What the sidebar does
 
-`src/components/layout/Sidebar.tsx` switches between chats and friends.
+`src/features/workspace/sidebar/appSidebar/AppSidebar.tsx` is the icon rail, and `src/features/workspace/sidebar/PanelSidebar.tsx` shows the chat and friend lists.
 
-- Chats come from `src/features/chat/hooks/useConversations.tsx`. A conversation is a row in `conversation_members` plus the other person, or the group name.
+- Chats come from `src/features/chat/hooks/useConversations.ts`. A conversation is a row in `conversation_members` plus the other person, or the group name.
 - Friends come from `GET /api/friends/list` in `src/features/friends/hooks/useFriendsList.tsx`.
 - Adding a friend sends a request. It does not add them until the other person accepts. Accept, reject, and cancel are in `src/features/friends/hooks/usePendingRequests.tsx`.
 - Removing a friend calls `DELETE /api/friends/with/:userId`.
 - Blocking calls `POST /api/friends/block`. A block stops messages and new friend requests in both directions.
 
-New friends and new groups show up from Supabase realtime on `friendships` and `conversation_members`. If a friend-accepted notification arrives, the lists refresh as well.
+New friends and conversations show up from Supabase realtime on `friendships` and `conversation_members`. If a friend-accepted notification arrives, the lists refresh as well.
 
 ## Inside a chat
 
 `src/features/chat/components/ChatArea.tsx` is the open conversation.
 
 - Double-click a message for a heart. The reaction picker and chips are in `MessageList.tsx` and `useMessageReactions.ts`.
-- Incoming messages arrive on a Supabase realtime channel in `useMessages.ts`. The sound is separate: `useUnreadMessages.tsx` hears the insert and plays audio unless the chat is muted.
+- Incoming messages arrive on a Supabase realtime channel in `useMessages.ts` for the open chat and in `src/features/chat/hooks/useGlobalChatSync.ts` for the rest of the app. The notification sound is played by `useAudioNotification` unless the chat is muted.
 - Mute is a flag on your `conversation_members` row.
-- Direct chat info is `ChatInfo.tsx`. “Delete chat” there only removes your membership; the other person’s chat and files stay. Group settings, roles, invites, rename, photo, clear, leave, and delete are `GroupSettings.tsx`. Group actions call `/api/conversations/group/...`. Clearing history or deleting the group also removes files from `chat-media`.
-
-Group roles: the creator can grant admin. Admins can remove people, clear messages, and delete the group. Some actions can be limited per member.
+- Direct chat info is `ChatInfo.tsx`. “Delete chat” there only removes your membership; the other person’s chat and files stay.
 
 ## Presence
 
-`useHeartbeat.tsx` updates `last_seen_at` while the app is open. Friends and chat headers turn that into online or offline. `appear_offline` in settings hides online status.
+`src/shared/hooks/usePresence.ts` tracks who is online through a Supabase presence channel. Friends and chat headers turn that into online or offline.
 
 ## Folder map
 
 ```
 src/pages            Login, Register, Main
 src/features/auth    Session, unlock, password rule
-src/features/chat    Messages, groups, reactions, conversation list
-                     chatFiles.ts and ChatAttachment for encrypted uploads
+src/features/chat    Chat shell and conversation list
+  messages/          Message list, composer, crypto, send/read hooks
+  attachments/       File encryption, upload, previews, and rendering
 src/features/friends Friends, requests, blocks, profiles
+src/features/settings  Profile, account, appearance, notifications
 src/features/notifications  Notification list and sounds
-src/components       Sidebar, settings, confirm dialogs
+src/features/workspace  App rail and panel sidebars
+src/components       Shared layout, loading, confirm dialog
 src/api/instance.ts  Axios client for the Express API
 src/db/supabase.ts   Supabase client
 ```

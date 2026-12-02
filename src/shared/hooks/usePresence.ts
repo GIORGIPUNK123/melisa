@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { supabase } from '../../db/supabase';
-import { usePresenceStore } from '../../store/usePresenceStore';
+import { supabase } from '@/db/supabase';
+import { usePresenceStore } from '@/store/usePresenceStore';
 
 export function usePresence(userId: string | undefined) {
   const setOnlineUserIds = usePresenceStore((s) => s.setOnlineUserIds);

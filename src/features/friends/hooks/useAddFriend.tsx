@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api } from '../../../api/instance';
+import { api } from '@/api/instance';
 
 export const useAddFriend = () => {
   const [messageResponse, setMessageResponse] = useState<string>('');

@@ -1,5 +1,5 @@
-import { useFormInput } from '../../../shared/hooks/useFormInput';
-import { handleBackdropClick } from '../../../shared/utils/modal';
+import { useFormInput } from '@/shared/hooks/useFormInput';
+import { handleBackdropClick } from '@/shared/utils/modal';
 
 export const ForgotPasswordModal = (props: {
   isOpen: boolean;

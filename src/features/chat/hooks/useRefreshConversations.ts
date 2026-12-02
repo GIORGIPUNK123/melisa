@@ -1,12 +1,12 @@
 import { useCallback, useRef } from 'react';
-import { useAuth } from '../../auth/hooks/useAuth';
-import { useChatStore } from '../../../store/useChatStore';
-import { fetchConversations } from '../utils/conversationFunctions';
-import { supabase } from '../../../db/supabase';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useChatStore } from '@/store/useChatStore';
+import { fetchConversations } from '@/features/chat/utils/conversationFunctions';
+import { supabase } from '@/db/supabase';
 
 /**
- * Re-fetches the conversation list in place. Concurrent refreshes share the
- * same request, and a failure keeps the existing list instead of blanking it.
+ * Re-fetches the conversation list in place. A refresh already in flight is
+ * skipped, and a failure keeps the existing list instead of blanking it.
  */
 export const useRefreshConversations = () => {
   const { user } = useAuth();

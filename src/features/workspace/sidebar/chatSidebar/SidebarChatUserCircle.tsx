@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAvatarUrl } from '../../../../shared/hooks/useAvatarUrl';
+import { useAvatarUrl } from '@/shared/hooks/useAvatarUrl';
 
 export const SidebarChatUserCircle = (props: {
   avatarUrl?: string;

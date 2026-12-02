@@ -7,19 +7,19 @@ import {
   login,
   logout,
   register,
-} from '../features/auth/services/authService';
+} from '@/features/auth/services/authService';
 import {
   changePrivateKeyPassword,
   fetchPrivateKey as fetchPrivateKeyService,
-} from '../features/auth/services/privateKeyService';
-import { supabase } from '../db/supabase';
-import { avatarPathForUser } from '../shared/utils/avatars';
-import { PublicProfileT } from '../types';
+} from '@/features/auth/services/privateKeyService';
+import { supabase } from '@/db/supabase';
+import { avatarPathForUser } from '@/shared/utils/avatars';
+import { UserT } from '@/types';
 
 interface AuthState {
   // State
   user: User | null;
-  profile: PublicProfileT | null;
+  profile: UserT | null;
   privateKey: string | null;
   authError: string | null;
   isResolvingPrivateKey: boolean;
@@ -27,9 +27,9 @@ interface AuthState {
 
   // Actions
   initializeAuth: () => Promise<void>;
-  fetchUserProfile: (userId: string) => Promise<PublicProfileT | null>;
+  fetchUserProfile: (userId: string) => Promise<UserT | null>;
   setProfile: (
-    updater: (current: PublicProfileT | null) => PublicProfileT | null,
+    updater: (current: UserT | null) => UserT | null,
   ) => void;
   fetchPrivateKey: (userId: string, password: string) => Promise<string | null>;
   authLogin: (email: string, password: string) => Promise<boolean>;
@@ -63,13 +63,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   fetchUserProfile: async (userId: string) => {
     try {
       const { data, error } = await supabase
-        .from('public_profiles')
-        .select('*')
+        .from('users')
+        .select(
+          'id,email,username,nickname,appear_offline,created_at, iv, salt, encrypted_private_key, public_key',
+        )
         .eq('id', userId)
         .single();
 
       if (error) throw error;
-      const profile = { ...data, avatarUrl: avatarPathForUser(data?.id) };
+      const profile = {
+        ...data,
+        avatarUrl: avatarPathForUser(data?.id),
+      } as UserT;
       set({ profile });
       return profile;
     } catch (err) {
@@ -127,7 +132,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const loggedInUser = await login(email, password);
 
-      // Fetch private key & public profile concurrently
+      // Fetch the private key and user profile concurrently
       await Promise.all([
         get().fetchPrivateKey(loggedInUser.id, password),
         get().fetchUserProfile(loggedInUser.id),

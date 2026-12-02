@@ -1,10 +1,10 @@
-import { TextInput } from '../../../atoms/TextInput';
-import { useFormInput } from '../../../shared/hooks/useFormInput';
-import { useAddFriend } from '../hooks/useAddFriend';
+import { TextInput } from '@/atoms/TextInput';
+import { useFormInput } from '@/shared/hooks/useFormInput';
+import { useAddFriend } from '@/features/friends/hooks/useAddFriend';
 import { User } from '@supabase/supabase-js';
-import { handleBackdropClick } from '../../../shared/utils/modal';
-import { IconUserPlus, IconX } from '../../../atoms/Icon';
-import { ui } from '../../../shared/ui';
+import { handleBackdropClick } from '@/shared/utils/modal';
+import { IconUserPlus, IconX } from '@/atoms/Icon';
+import { ui } from '@/shared/ui';
 
 export const AddFriendsModal = (props: {
   isOpen: boolean;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
-import { supabase } from '../../../db/supabase';
-import { NotificationT } from '../../../types';
-import { useNotificationStore } from '../../../store/useNotificationStore';
+import { supabase } from '@/db/supabase';
+import { NotificationT } from '@/types';
+import { useNotificationStore } from '@/store/useNotificationStore';
 
 /**
  * Standalone fetch so a panel can refresh the list without mounting a second

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Ellipsis } from 'lucide-react';
-import { useAvatarUrl } from '../../../shared/hooks/useAvatarUrl';
-import { ConversationMemberT, ConversationT } from '../../../types';
+import { useAvatarUrl } from '@/shared/hooks/useAvatarUrl';
+import { ConversationMemberT, ConversationT } from '@/types';
 
 const HeaderAvatar = (props: { src?: string | null; name: string }) => {
   const src = useAvatarUrl(props.src);

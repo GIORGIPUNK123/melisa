@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { sameId } from '../shared/utils/ids';
-import { ConversationMemberT, ConversationT } from '../types';
+import { sameId } from '@/shared/utils/ids';
+import { ConversationMemberT, ConversationT } from '@/types';
 
 const timestampValue = (value?: string) => {
   if (!value) return 0;

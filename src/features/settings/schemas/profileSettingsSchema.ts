@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import { usernameField } from '../../auth/schemas/usernameField';
+import { usernameField } from '@/features/auth/schemas/usernameField';
 
 export const createProfileSettingsSchema = (currentUsername: string) =>
   yup.object({

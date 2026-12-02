@@ -1,6 +1,6 @@
-import { formatConversationTime } from '../../../../shared/utils/dates';
-import { ConversationT } from '../../../../types';
-import { SidebarChatUserCircle } from './SidebarChatUserCircle';
+import { formatConversationTime } from '@/shared/utils/dates';
+import { ConversationT } from '@/types';
+import { SidebarChatUserCircle } from '@/features/workspace/sidebar/chatSidebar/SidebarChatUserCircle';
 
 export const SidebarChatBox = (props: {
   active: boolean;

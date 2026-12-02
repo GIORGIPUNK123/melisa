@@ -9,7 +9,7 @@ import {
   encodeBase64,
   decodeBase64,
 } from 'tweetnacl-ts';
-import type { ConversationMemberT, MessageT } from '../../../../types';
+import type { ConversationMemberT, MessageT } from '@/types';
 
 type DecryptChatMessageArgs = {
   message: MessageT;

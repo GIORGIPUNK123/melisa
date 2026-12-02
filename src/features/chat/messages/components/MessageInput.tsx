@@ -1,8 +1,8 @@
 import { FormEvent, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
-import { MessageInputAttach } from '../../attachments/components/MessageInputAttach';
-import { MessageInputFiles } from '../../attachments/components/MessageInputFiles';
-import { useMessageInputFiles } from '../../attachments/hooks/useMessageInputFiles';
+import { MessageInputAttach } from '@/features/chat/attachments/components/MessageInputAttach';
+import { MessageInputFiles } from '@/features/chat/attachments/components/MessageInputFiles';
+import { useMessageInputFiles } from '@/features/chat/attachments/hooks/useMessageInputFiles';
 
 interface MessageInputProps {
   onSubmit: (message: string, files: File[]) => void;
