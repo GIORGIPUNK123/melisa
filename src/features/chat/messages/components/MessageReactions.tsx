@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FaceSlightlySmilingPlus } from 'lucide-react';
 import { MessageReactionT, ReactionTypeT } from '@/types';
 
@@ -16,45 +17,100 @@ export const ReactionPicker = (props: {
   catalog: ReactionTypeT[];
   selectedReactionId?: string;
   onSelect: (reactionId: string) => void;
-  up?: boolean;
 }) => {
-  const { catalog, selectedReactionId, onSelect, up } = props;
+  const { catalog, selectedReactionId, onSelect } = props;
   const [isOpen, setIsOpen] = useState(false);
-  const [openUp, setOpenUp] = useState(true);
+  const [menuPosition, setMenuPosition] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    const trigger = triggerRef.current;
+    const menu = menuRef.current;
+    if (!trigger || !menu) return;
+
+    const gap = 8;
+    const viewportPadding = 8;
+    const triggerRect = trigger.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    const spaceAbove = triggerRect.top;
+    const spaceBelow = window.innerHeight - triggerRect.bottom;
+    const openUp =
+      spaceAbove >= menuRect.height + gap || spaceAbove >= spaceBelow;
+
+    const rawTop = openUp
+      ? triggerRect.top - menuRect.height - gap
+      : triggerRect.bottom + gap;
+    const maxTop = window.innerHeight - menuRect.height - viewportPadding;
+    const top = Math.min(
+      Math.max(rawTop, viewportPadding),
+      Math.max(viewportPadding, maxTop),
+    );
+
+    // Keep the whole picker inside the viewport. A centred picker next to a
+    // wide image can otherwise push the first emoji off the left edge.
+    const centeredLeft =
+      triggerRect.left + triggerRect.width / 2 - menuRect.width / 2;
+    const maxLeft = Math.max(
+      viewportPadding,
+      window.innerWidth - menuRect.width - viewportPadding,
+    );
+    const left = Math.min(Math.max(centeredLeft, viewportPadding), maxLeft);
+
+    setMenuPosition({ top, left });
+  }, [isOpen, catalog.length]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!pickerRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        pickerRef.current?.contains(target) ||
+        menuRef.current?.contains(target)
+      ) {
+        return;
       }
+      setIsOpen(false);
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    const handleScroll = (event: Event) => {
+      if (menuRef.current?.contains(event.target as Node)) return;
+      setIsOpen(false);
+    };
+
+    const handleResize = () => setIsOpen(false);
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', handleScroll, true);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [isOpen]);
 
   const handleToggle = () => {
-    if (!isOpen && pickerRef.current) {
-      const rect = pickerRef.current.getBoundingClientRect();
-
-      // Finds the scrollable MessageList parent, or falls back to the viewport top (0)
-      const scrollContainer = pickerRef.current.closest(
-        '.overflow-y-auto, .overflow-auto, .overflow-y-scroll',
-      );
-      const containerTop = scrollContainer
-        ? scrollContainer.getBoundingClientRect().top
-        : 0;
-
-      const spaceAbove = rect.top - containerTop;
-
-      // Your menu has p-1.5 + p-1.5 + text-base (~44px) + mb-2 (8px) = ~56px
-      setOpenUp(spaceAbove >= 60);
+    if (isOpen) {
+      setIsOpen(false);
+      return;
     }
-
-    setIsOpen((open) => !open);
+    setMenuPosition(null);
+    setIsOpen(true);
   };
 
   const handleSelect = (reactionId: string) => {
@@ -62,8 +118,38 @@ export const ReactionPicker = (props: {
     setIsOpen(false);
   };
 
-  // Use manual `up` prop if explicitly passed, otherwise use auto-calculated `openUp`
-  const shouldOpenUp = up ?? openUp;
+  const menu = isOpen ? (
+    <div
+      ref={menuRef}
+      role='menu'
+      aria-label='Choose a reaction'
+      className='fixed z-[60] flex max-w-[calc(100vw-1rem)] items-center gap-1 overflow-x-auto rounded-xl border border-border-strong bg-panel/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur'
+      style={{
+        top: menuPosition?.top ?? 0,
+        left: menuPosition?.left ?? 0,
+        visibility: menuPosition ? 'visible' : 'hidden',
+      }}
+    >
+      {catalog.map((reaction) => (
+        <button
+          key={reaction.uid}
+          type='button'
+          role='menuitem'
+          title={reaction.name}
+          aria-label={`React with ${reaction.name}`}
+          aria-pressed={selectedReactionId === reaction.uid}
+          onClick={() => handleSelect(reaction.uid)}
+          className={`flex items-center justify-center rounded-full p-1.5 text-base transition-all duration-150 cursor-pointer hover:scale-110 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+            selectedReactionId === reaction.uid
+              ? 'scale-110 bg-primary-soft ring-1 ring-primary/40'
+              : ''
+          }`}
+        >
+          {reaction.reaction}
+        </button>
+      ))}
+    </div>
+  ) : null;
 
   return (
     <div
@@ -71,6 +157,7 @@ export const ReactionPicker = (props: {
       ref={pickerRef}
     >
       <button
+        ref={triggerRef}
         type='button'
         aria-label='Add reaction'
         aria-haspopup='menu'
@@ -85,32 +172,7 @@ export const ReactionPicker = (props: {
         <FaceSlightlySmilingPlus size={20} />
       </button>
 
-      {isOpen && (
-        <div
-          role='menu'
-          aria-label='Choose a reaction'
-          className={`pr-px absolute ${shouldOpenUp ? 'bottom-full mb-2' : 'top-full mt-2'} left-1/2 z-20 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-xl border border-border-strong bg-panel/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur`}
-        >
-          {catalog.map((reaction) => (
-            <button
-              key={reaction.uid}
-              type='button'
-              role='menuitem'
-              title={reaction.name}
-              aria-label={`React with ${reaction.name}`}
-              aria-pressed={selectedReactionId === reaction.uid}
-              onClick={() => handleSelect(reaction.uid)}
-              className={`flex items-center justify-center rounded-full p-1.5 text-base transition-all duration-150 cursor-pointer hover:scale-110 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-                selectedReactionId === reaction.uid
-                  ? 'scale-110 bg-primary-soft ring-1 ring-primary/40'
-                  : ''
-              }`}
-            >
-              {reaction.reaction}
-            </button>
-          ))}
-        </div>
-      )}
+      {menu && createPortal(menu, document.body)}
     </div>
   );
 };

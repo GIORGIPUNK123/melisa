@@ -52,7 +52,11 @@ export const Message = (props: {
         owner ? 'justify-end' : 'justify-start'
       }`}
     >
-      <div className={`flex flex-col gap-1 ${owner ? 'items-end' : ''}`}>
+      <div
+        className={`flex min-w-0 max-w-full flex-col gap-1 ${
+          owner ? 'items-end' : ''
+        }`}
+      >
         {!isSameSender && (
           <span className='px-1 text-xs text-muted'>
             {owner ? 'You' : msg.sender.nickname}
@@ -60,11 +64,13 @@ export const Message = (props: {
         )}
 
         <div
-          className={`flex gap-2 items-center ${owner ? 'flex-row-reverse' : ''}`}
+          className={`flex min-w-0 max-w-full gap-2 items-center ${
+            owner ? 'flex-row-reverse' : ''
+          }`}
         >
           {/* Message Content Bubble */}
           <div
-            className={`wrap-break-word max-w-2xl shrink px-3 py-2 rounded-md flex justify-center text-xs text-foreground ${
+            className={`wrap-break-word max-w-2xl min-w-0 shrink px-3 py-2 rounded-md flex justify-center text-xs text-foreground ${
               owner ? 'bg-primary/25' : 'bg-surface'
             }`}
           >
@@ -78,7 +84,7 @@ export const Message = (props: {
           </div>
 
           {/* Action Buttons */}
-          <div className='flex gap-1 items-center'>
+          <div className='flex shrink-0 gap-1 items-center'>
             <ReactionPicker
               catalog={catalog}
               selectedReactionId={myReactionId}

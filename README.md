@@ -614,6 +614,8 @@ Clicking a reaction toggles it:
 
 The hook subscribes to `message_reactions` INSERT, UPDATE, and DELETE events and updates `useReactionStore`. `MessageList` filters reactions by message ID, and `Message` groups them for display.
 
+`ReactionPicker` renders its emoji menu in a portal with fixed positioning and clamps it to the viewport. This keeps the picker and its first emoji visible on narrow screens, even when the message bubble contains a wide image.
+
 ## Presence, mute, and notifications
 
 ### Presence
