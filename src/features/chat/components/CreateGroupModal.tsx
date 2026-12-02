@@ -176,10 +176,7 @@ export const CreateGroupModal = (props: {
                     selected ? 'bg-primary-soft' : 'hover:bg-surface-hover/80'
                   }`}
                 >
-                  <FriendAvatar
-                    src={friend.avatarUrl}
-                    name={friend.nickname}
-                  />
+                  <FriendAvatar src={friend.avatarUrl} name={friend.nickname} />
                   <div className='min-w-0 flex-1'>
                     <div className={ui.name}>{friend.nickname}</div>
                     <div className={ui.meta}>@{friend.username}</div>
@@ -200,9 +197,7 @@ export const CreateGroupModal = (props: {
           )}
         </div>
 
-        {error && (
-          <p className='px-6 pb-2 text-sm text-destructive'>{error}</p>
-        )}
+        {error && <p className='px-6 pb-2 text-sm text-destructive'>{error}</p>}
 
         <div className='border-t border-border p-4'>
           <button

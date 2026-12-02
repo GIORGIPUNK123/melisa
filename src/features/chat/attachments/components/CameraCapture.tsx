@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { IconCameraFlip } from '../../../atoms/Icon';
+import { IconCameraFlip } from '../../../../atoms/Icon';
 
 type FacingMode = 'user' | 'environment';
 

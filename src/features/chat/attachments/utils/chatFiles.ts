@@ -5,10 +5,13 @@ import {
   secretbox,
   secretbox_open,
 } from 'tweetnacl-ts';
-import { supabase } from '../../../db/supabase';
-import { PublicProfileT } from '../../../types';
-import { sameId } from '../../../shared/utils/ids';
-import { unwrapGroupKey, wrapGroupKey } from './chatCrypto';
+import { supabase } from '../../../../db/supabase';
+import { ConversationMemberT } from '../../../../types';
+import { sameId } from '../../../../shared/utils/ids';
+import {
+  unwrapGroupKey,
+  wrapGroupKey,
+} from '../../messages/utils/chatCrypto';
 
 export const CHAT_MEDIA_BUCKET = 'chat-media';
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -50,7 +53,9 @@ export const encodeChatFile = (payload: ChatFilePayload) =>
 export const readChatFile = (content: string): ChatFilePayload | null => {
   if (!content.startsWith('file:v1:')) return null;
   try {
-    const payload = JSON.parse(content.slice('file:v1:'.length)) as ChatFilePayload;
+    const payload = JSON.parse(
+      content.slice('file:v1:'.length),
+    ) as ChatFilePayload;
     if (payload?.v !== 1 || !payload.path || !payload.nonce || !payload.kind) {
       return null;
     }
@@ -63,7 +68,8 @@ export const readChatFile = (content: string): ChatFilePayload | null => {
 const canvasBlob = (canvas: HTMLCanvasElement) =>
   new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Could not read that image'))),
+      (blob) =>
+        blob ? resolve(blob) : reject(new Error('Could not read that image')),
       'image/jpeg',
       0.82,
     );
@@ -98,13 +104,18 @@ export const prepareChatFile = async (file: File) => {
 
   const mime = file.type || 'application/octet-stream';
   const raster =
-    mime.startsWith('image/') && mime !== 'image/gif' && mime !== 'image/svg+xml';
+    mime.startsWith('image/') &&
+    mime !== 'image/gif' &&
+    mime !== 'image/svg+xml';
 
   if (raster) {
     try {
       const bitmap = await createImageBitmap(file);
       const maxEdge = 1600;
-      const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+      const scale = Math.min(
+        1,
+        maxEdge / Math.max(bitmap.width, bitmap.height),
+      );
       const width = Math.max(1, Math.round(bitmap.width * scale));
       const height = Math.max(1, Math.round(bitmap.height * scale));
       const canvas = document.createElement('canvas');
@@ -118,7 +129,8 @@ export const prepareChatFile = async (file: File) => {
       context.drawImage(bitmap, 0, 0, width, height);
       bitmap.close();
       const blob = await canvasBlob(canvas);
-      if (blob.size > MAX_FILE_BYTES) throw new Error('File must be under 10 MB');
+      if (blob.size > MAX_FILE_BYTES)
+        throw new Error('File must be under 10 MB');
       const baseName = name.replace(/\.[^.]+$/, '');
       return {
         bytes: new Uint8Array(await blob.arrayBuffer()),
@@ -127,7 +139,8 @@ export const prepareChatFile = async (file: File) => {
         kind: 'image' as const,
       };
     } catch (err) {
-      if (err instanceof Error && err.message === 'File must be under 10 MB') throw err;
+      if (err instanceof Error && err.message === 'File must be under 10 MB')
+        throw err;
     }
   }
 
@@ -143,7 +156,7 @@ export const sealChatFile = (
   bytes: Uint8Array,
   options: {
     groupKey: Uint8Array | null;
-    members: PublicProfileT[];
+    members: ConversationMemberT[];
     senderId: string;
     senderPrivateKey: string;
   },
@@ -166,10 +179,10 @@ export const sealChatFile = (
 
   const wraps: ChatFileWrap[] = [];
   for (const member of options.members) {
-    if (!member.public_key) continue;
+    if (!member.publicKey) continue;
     const wrapped = wrapGroupKey(
       fileKey,
-      member.public_key,
+      member.publicKey,
       options.senderPrivateKey,
     );
     wraps.push({ userId: member.id, ...wrapped });

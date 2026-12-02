@@ -1,13 +1,13 @@
 import { useAuth } from '../../../features/auth/hooks/useAuth';
-import { EmptyChatState } from '../../../features/chat/components/EmptyChatState';
+import { EmptyChatState } from './EmptyChatState';
 import { ConversationT } from '../../../types';
-import { useMessages } from '../hooks/useMessages';
-import { MessageList } from './MessageList';
+import { useMessages } from '../messages/hooks/useMessages';
+import { MessageList } from '../messages/components/MessageList';
 import { ChatHeader } from './ChatHeader';
-import { MessageInput } from './MessageInput';
+import { MessageInput } from '../messages/components/MessageInput';
 import { ChatInfo } from './ChatInfo';
 import { useState } from 'react';
-import { useMessageReactions } from '../hooks/useMessageReactions';
+import { useMessageReactions } from '../messages/hooks/useMessageReactions';
 
 export const ChatArea = (props: {
   conversation?: ConversationT;
@@ -60,8 +60,8 @@ export const ChatArea = (props: {
         {conversation.type === 'group' && 'GROUPS ARENT SUPPORTED YET'}
         <MessageInput
           disabled={conversation.type === 'group'}
-          onSubmit={(message) => {
-            sendMessage(message);
+          onSubmit={(message, files) => {
+            sendMessage(message, files);
           }}
         />
       </div>

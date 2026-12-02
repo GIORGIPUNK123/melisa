@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { MessageReactionT, ReactionTypeT } from '../../../types';
+import { MessageReactionT, ReactionTypeT } from '../../../../types';
 
 const REACTION_CATALOG_COLUMNS = 'uid, reaction, name';
 

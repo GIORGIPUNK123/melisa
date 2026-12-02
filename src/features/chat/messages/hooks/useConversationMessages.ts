@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '../../../db/supabase';
-import { ConversationMemberT, MessageT } from '../../../types';
+import { supabase } from '../../../../db/supabase';
+import { ConversationMemberT, MessageT } from '../../../../types';
 import { decryptChatMessageContent } from '../utils/chatCrypto';
 import {
   fetchConversationMembers,
   fetchConversationMessages,
 } from '../utils/messageFunctions';
-import { sameId } from '../../../shared/utils/ids';
+import { sameId } from '../../../../shared/utils/ids';
 import {
   decryptAndMapMessages,
   mapMembers,

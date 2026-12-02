@@ -14,7 +14,7 @@ export const useInitAuth = () => {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         useAuthStore.setState({ user: session.user });
-        void fetchUserProfile(session.user.id);
+        fetchUserProfile(session.user.id);
       } else {
         useAuthStore.setState({ user: null, profile: null, privateKey: null });
       }

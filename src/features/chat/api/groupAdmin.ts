@@ -1,6 +1,6 @@
 import { api } from '../../../api/instance';
 import { supabase } from '../../../db/supabase';
-import { unwrapGroupKey, wrapGroupKey } from '../utils/chatCrypto';
+import { unwrapGroupKey, wrapGroupKey } from '../messages/utils/chatCrypto';
 
 const apiError = (error: unknown, fallback: string) => {
   const response = (error as { response?: { data?: { error?: string } } })

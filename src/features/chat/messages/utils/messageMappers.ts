@@ -1,8 +1,8 @@
-import type { ConversationMemberT, MessageT } from '../../../types';
+import type { ConversationMemberT, MessageT } from '../../../../types';
 import type { ConversationMemberRow, MessageRow } from './messageFunctions';
 import { decryptChatMessageContent } from './chatCrypto';
-import { sameId } from '../../../shared/utils/ids';
-import { avatarPathForUser } from '../../../shared/utils/avatars';
+import { sameId } from '../../../../shared/utils/ids';
+import { avatarPathForUser } from '../../../../shared/utils/avatars';
 
 export const mapMembers = (membersData: ConversationMemberRow[]) => {
   return membersData.map(

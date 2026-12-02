@@ -1,6 +1,6 @@
 import { api } from '../../../api/instance';
 import { supabase } from '../../../db/supabase';
-import { generateGroupKey, wrapGroupKey } from '../utils/chatCrypto';
+import { generateGroupKey, wrapGroupKey } from '../messages/utils/chatCrypto';
 
 export const createGroupChat = async (args: {
   name: string;

@@ -4,7 +4,7 @@ import {
   openChatFileBytes,
   type ChatFilePayload,
 } from '../utils/chatFiles';
-import type { ConversationMemberT } from '../../../types';
+import type { ConversationMemberT } from '../../../../types';
 
 export const useChatFileActions = (params: {
   isAuthenticated: boolean;

@@ -17,6 +17,7 @@ export const SettingsPage = () => {
   const { user } = useAuth();
   const userId = user?.id;
   const { profile, setProfile } = useCurrentUserProfile(userId);
+  console.log('profile', profile);
   const setAuthProfile = useAuthStore((state) => state.setProfile);
   const [activeTab, setActiveTab] = useState<SettingsTabT>('profile');
 

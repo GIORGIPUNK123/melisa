@@ -1,15 +1,15 @@
 import { useCallback } from 'react';
-import { useAuth } from '../../auth/hooks/useAuth';
+import { useAuth } from '../../../auth/hooks/useAuth';
 import {
   selectIsConversationMuted,
   useChatStore,
-} from '../../../store/useChatStore';
-import type { ConversationMemberT } from '../../../types';
+} from '../../../../store/useChatStore';
+import type { ConversationMemberT } from '../../../../types';
 import { useConversationMessages } from './useConversationMessages';
 import { useConversationReadReceipt } from './useConversationReadReceipt';
-import { useChatFileActions } from './useChatFileActions';
+import { useChatFileActions } from '../../attachments/hooks/useChatFileActions';
 import { useSendMessage } from './useSendMessage';
-import { useConversationMute } from './useConversationMute';
+import { useConversationMute } from '../../hooks/useConversationMute';
 
 export const useMessages = (conversationId: string | number) => {
   const { user, privateKey, isLoadingSession, profile } = useAuth();

@@ -24,6 +24,8 @@
   --radius-tight: 0.35rem;
   --radius-card: 0.9rem;
   --shadow-panel: 0 1.5rem 5rem rgb(0 0 0 / 0.38);
+  --scrollbar-thumb: var(--color-muted);
+  --scrollbar-thumb-hover: var(--color-muted-foreground);
 }
 
 @utility focus-ring {
@@ -357,4 +359,28 @@ html:is([data-text-size='small'], [data-text-size='large']) .text-2xl {
   select {
     font-size: 16px !important;
   }
+}
+
+/* Attachment horizontal scrollbar */
+.attachment-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* Chrome, Brave, Edge, Safari */
+.attachment-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.attachment-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.attachment-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+.attachment-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
 }

@@ -134,10 +134,11 @@ export const Register = () => {
   };
 
   const handleSubmit = async () => {
+    setIsLoading(true);
     if (!(await validateFields())) {
+      setIsLoading(false);
       return;
     }
-    setIsLoading(true);
     const response = await authRegister(
       emailInput.value,
       passwordInput.value,

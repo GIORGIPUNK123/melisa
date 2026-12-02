@@ -24,28 +24,6 @@ export const useCurrentUserProfile = (userId: string | undefined) => {
         .single();
 
       if (error) {
-        const message = String(error.message || '').toLowerCase();
-        if (message.includes('appear_offline')) {
-          const { data: fallbackData, error: fallbackError } = await supabase
-            .from('users')
-            .select(
-              'id,email,username,nickname,created_at, iv, salt, encrypted_private_key, public_key',
-            )
-            .eq('id', userId)
-            .single();
-
-          if (fallbackError) {
-            console.error(
-              'Failed to fetch current user profile:',
-              fallbackError,
-            );
-            return;
-          }
-
-          if (fallbackData) setProfile(withAvatarPath(fallbackData));
-          return;
-        }
-
         console.error('Failed to fetch current user profile:', error);
         return;
       }

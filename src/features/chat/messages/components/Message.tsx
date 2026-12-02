@@ -1,9 +1,12 @@
 import { Reply } from 'lucide-react';
 import { useMemo } from 'react';
-import { MessageReactionT, MessageT, ReactionTypeT } from '../../../types';
-import { ChatAttachment } from './ChatAttachment';
-import { ChatFilePayload, readChatFile } from '../utils/chatFiles';
-import { useAuthStore } from '../../../store/useAuthStore';
+import { MessageReactionT, MessageT, ReactionTypeT } from '../../../../types';
+import { ChatAttachment } from '../../attachments/components/ChatAttachment';
+import {
+  ChatFilePayload,
+  readChatFile,
+} from '../../attachments/utils/chatFiles';
+import { useAuthStore } from '../../../../store/useAuthStore';
 import {
   groupReactions,
   ReactionBadges,
@@ -32,8 +35,7 @@ export const Message = (props: {
 
   const { user } = useAuthStore();
   const file = readChatFile(msg.content);
-  const viewableImage =
-    file && !file.group && file.kind === 'image' ? file : null;
+  const attachment = file && !file.group ? file : null;
 
   const groupedReactions = useMemo(
     () => groupReactions(reactions, catalog, user?.id),
@@ -66,8 +68,8 @@ export const Message = (props: {
               owner ? 'bg-primary/25' : 'bg-surface'
             }`}
           >
-            {viewableImage ? (
-              <ChatAttachment payload={viewableImage} openFile={openFile} />
+            {attachment ? (
+              <ChatAttachment payload={attachment} openFile={openFile} />
             ) : (
               <span className='text-sm whitespace-pre-wrap text-foreground'>
                 {msg.content}

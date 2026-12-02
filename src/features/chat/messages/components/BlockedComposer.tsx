@@ -1,5 +1,5 @@
-import { IconLock } from '../../../atoms/Icon';
-import { ui } from '../../../shared/ui';
+import { IconLock } from '../../../../atoms/Icon';
+import { ui } from '../../../../shared/ui';
 
 export const BlockedComposer = (props: {
   blockedByMe: boolean;

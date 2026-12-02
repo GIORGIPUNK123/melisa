@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ConfirmModal } from '../../../components/modals/ConfirmModal';
+import { ConfirmModal } from '../../../../components/modals/ConfirmModal';
 import { ChatFilePayload } from '../utils/chatFiles';
 
 export const ChatAttachment = (props: {
