@@ -9,6 +9,7 @@ export const ChatsPanel = (props: { onlineUserIds: Set<string> }) => {
   const activeConversation = conversations.find(
     (conv) => conv.id === activeConversationId,
   );
+  console.log('conversations: ', conversations);
 
   return (
     <PanelSidebar

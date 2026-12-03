@@ -6,6 +6,7 @@ import { UnlockWithPassword } from '@/features/auth/components/UnlockWithPasswor
 import { useAudioNotification } from '@/features/notifications/hooks/useAudioNotification';
 import { AppSidebar } from '@/features/workspace/sidebar/appSidebar/AppSidebar';
 import { useChatStore } from '@/store/useChatStore';
+import { useAuthStore } from '@/store/useAuthStore';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { useGlobalChatSync } from '@/features/chat/hooks/useGlobalChatSync';
 import { useConversations } from '@/features/chat/hooks/useConversations';
@@ -40,6 +41,16 @@ export const Main = (props: { onlineUserIds: Set<string> }) => {
 
   const { conversations, activeConversationId } = useChatStore();
 
+  const profile = useAuthStore((state) => state.profile);
+  const activeUserId =
+    user && user !== null && privateKey && isLoadingSession === false
+      ? user.id
+      : undefined;
+  usePresence({
+    userId: activeUserId,
+    appearOffline: profile?.appear_offline ?? false,
+  });
+
   const { ensureEnabled: ensureMessageSoundEnabled } =
     useAudioNotification('ui/success_bling');
   const { ensureEnabled: ensureNotificationSound } = useAudioNotification(
@@ -48,11 +59,6 @@ export const Main = (props: { onlineUserIds: Set<string> }) => {
 
   useGlobalChatSync(user?.id);
   useConversations();
-  const activeUserId =
-    user && user !== null && privateKey && isLoadingSession === false
-      ? user.id
-      : undefined;
-  usePresence(activeUserId);
 
   useEffect(() => {
     if (user === null) navigate('/login');

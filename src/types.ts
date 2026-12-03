@@ -19,7 +19,6 @@ export interface PublicProfileT {
   updated_at: string;
   public_key: string;
   last_seen_at?: string | null;
-  appear_offline?: boolean;
 }
 
 // Friendship types
@@ -39,7 +38,6 @@ export interface FriendT {
   avatarUrl?: string;
   status: 'online' | 'offline' | 'away';
   last_seen_at?: string | null;
-  appear_offline?: boolean;
   conversationId?: number | null;
 }
 
